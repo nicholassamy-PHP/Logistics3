@@ -46,7 +46,7 @@ export function NeovationFPAModule({
 
   // Configure Google Sheets if provided
   if (googleSheetsConfig) {
-    sheetsService.configure(googleSheetsConfig);
+    sheetsService.configureLegacy(googleSheetsConfig);
   }
 
   const isConnected = sheetsService.isConfigured();
