@@ -65,20 +65,20 @@ const groups: { label: string; tabs: { id: DashboardTab; label: string; shortLab
 
 export function DashboardLayout({ activeTab, onTabChange, isConnected, children }: DashboardLayoutProps) {
   const [showConfig, setShowConfig] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
 
   return (
     <div className="min-h-screen bg-[#0a0e1a] flex">
       {/* Sidebar */}
       <aside
         className={`sticky top-0 h-screen z-50 shrink-0 flex flex-col border-r border-[#2a3654] bg-[#111827] transition-all duration-200 ${
-          collapsed ? 'w-[60px]' : 'w-[220px]'
+          collapsed ? 'w-[44px]' : 'w-[220px]'
         }`}
       >
         {/* Logo area */}
-        <div className="flex items-center gap-3 px-3 py-4 border-b border-[#2a3654] shrink-0">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shrink-0">
-            <span className="text-white font-bold text-base">N</span>
+        <div className={`flex items-center border-b border-[#2a3654] shrink-0 ${collapsed ? 'justify-center px-1 py-3' : 'gap-3 px-3 py-4'}`}>
+          <div className={`rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shrink-0 ${collapsed ? 'w-7 h-7' : 'w-9 h-9'}`}>
+            <span className={`text-white font-bold ${collapsed ? 'text-xs' : 'text-base'}`}>N</span>
           </div>
           {!collapsed && (
             <div className="overflow-hidden">
@@ -89,7 +89,7 @@ export function DashboardLayout({ activeTab, onTabChange, isConnected, children 
         </div>
 
         {/* Nav groups */}
-        <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-4">
+        <nav className={`flex-1 overflow-y-auto py-3 space-y-4 ${collapsed ? 'px-1' : 'px-2'}`}>
           {groups.map((group) => (
             <div key={group.label}>
               {!collapsed && (
@@ -104,7 +104,7 @@ export function DashboardLayout({ activeTab, onTabChange, isConnected, children 
                     onClick={() => onTabChange(tab.id)}
                     title={collapsed ? tab.label : undefined}
                     className={`w-full flex items-center gap-2.5 rounded-lg transition-all ${
-                      collapsed ? 'justify-center px-0 py-2.5' : 'px-2.5 py-2'
+                      collapsed ? 'justify-center px-0 py-2' : 'px-2.5 py-2'
                     } ${
                       activeTab === tab.id
                         ? 'bg-blue-500/15 text-blue-400'
@@ -123,7 +123,7 @@ export function DashboardLayout({ activeTab, onTabChange, isConnected, children 
         </nav>
 
         {/* Sidebar footer */}
-        <div className="border-t border-[#2a3654] p-2 space-y-1 shrink-0">
+        <div className={`border-t border-[#2a3654] space-y-1 shrink-0 ${collapsed ? 'p-1' : 'p-2'}`}>
           <div
             className={`flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-medium ${
               isConnected
