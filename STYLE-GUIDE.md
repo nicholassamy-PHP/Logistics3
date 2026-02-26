@@ -10,6 +10,9 @@
 2. [Component Patterns](#2-component-patterns)
 3. [Responsive Behavior](#3-responsive-behavior)
 4. [Accessibility](#4-accessibility)
+5. [Data Formatting & Number Standards](#5-data-formatting--number-standards)
+6. [Motion & Animation](#6-motion--animation)
+7. [Professional Trust & UX Principles](#7-professional-trust--ux-principles)
 
 ---
 
@@ -64,6 +67,65 @@ Used for risk cards, alert badges, and priority indicators:
 | High       | `text-orange-400` | `bg-orange-500/15` | `border-orange-500/30` |
 | Medium     | `text-amber-400` | `bg-amber-500/15`   | `border-amber-500/30` |
 | Low        | `text-blue-400`  | `bg-blue-500/15`    | `border-blue-500/30` |
+
+#### Priority Scale (Recommendations)
+
+Used for recommendation cards and action-item badges:
+
+| Priority    | Text Color        | Background           | Border                 |
+| ----------- | ----------------- | -------------------- | ---------------------- |
+| Immediate   | `text-red-400`    | `bg-red-500/15`      | `border-red-500/30`    |
+| Short-Term  | `text-amber-400`  | `bg-amber-500/15`    | `border-amber-500/30`  |
+| Medium-Term | `text-blue-400`   | `bg-blue-500/15`     | `border-blue-500/30`   |
+| Long-Term   | `text-purple-400` | `bg-purple-500/15`   | `border-purple-500/30` |
+
+#### Effort Badges
+
+Used on recommendation cards to indicate implementation effort:
+
+| Effort | Colors                                |
+| ------ | ------------------------------------- |
+| Low    | `text-emerald-400 bg-emerald-500/15`  |
+| Medium | `text-amber-400 bg-amber-500/15`      |
+| High   | `text-red-400 bg-red-500/15`          |
+
+#### Cash Flow Status Colors
+
+Used in the 13-week cash flow table:
+
+| Status      | Text Color          | Background            | Border                   |
+| ----------- | ------------------- | --------------------- | ------------------------ |
+| Pitfall     | `text-red-400`      | `bg-red-500/15`       | `border-red-500/20`      |
+| Opportunity | `text-emerald-400`  | `bg-emerald-500/15`   | `border-emerald-500/20`  |
+| Stable      | `text-gray-400`     | `bg-gray-500/15`      | —                        |
+
+#### Opacity System
+
+Semantic colors use a consistent opacity ladder for layering backgrounds, text, and borders:
+
+| Opacity | Tailwind Suffix | Usage                                       |
+| ------- | --------------- | ------------------------------------------- |
+| 5%      | `/5`            | Subtle row tinting (pitfall/opportunity rows)|
+| 10%     | `/10`           | Badge backgrounds, icon containers           |
+| 15%     | `/15`           | Status pill backgrounds, card tints          |
+| 20%     | `/20`           | Lighter badge borders                        |
+| 30%     | `/30`           | Standard badge borders, hover card borders   |
+| 50%     | `/50`           | Table row border separators, selected rings  |
+| 70%     | `/70`           | De-emphasized supporting text                |
+
+**Rule**: Always apply the same hue across the trio — e.g., for a "success" pill:
+`bg-emerald-500/15 text-emerald-400 border-emerald-500/30`.
+
+#### Interactive State Colors
+
+| State    | Pattern                                              | Usage                           |
+| -------- | ---------------------------------------------------- | ------------------------------- |
+| Default  | `text-gray-400` / `border-[#2a3654]`                | Resting state                   |
+| Hover    | `hover:bg-[#1f2a42]` / `hover:border-gray-500`      | Rows, buttons, nav items        |
+| Active   | `bg-blue-500/15 text-blue-400`                       | Active nav item, active filters |
+| Selected | `ring-1 ring-blue-500/50` or `bg-blue-500/10`        | Selected table row, pie slice   |
+| Focus    | `focus:ring-2 focus:ring-blue-500 focus:ring-offset-2`| Keyboard focus indicator       |
+| Disabled | `disabled:opacity-50 disabled:cursor-not-allowed`    | Buttons, inputs                 |
 
 #### Gradient Usage
 
@@ -842,6 +904,294 @@ Budget / reference lines use `#64748b` (muted gray) with `strokeDasharray="5 5"`
 
 ---
 
+### 2.13 Progress Bars
+
+Used for margin profiles, revenue rankings, expense breakdowns, and gross margin waterfalls.
+
+#### Standard Progress Bar
+
+```html
+<div class="w-full bg-[#0a0e1a] rounded-full h-2">
+  <div class="h-2 rounded-full" style="width: 65%; background: #10b981;"></div>
+</div>
+```
+
+- Track: deepest surface (`#0a0e1a`), fully rounded
+- Fill: semantic color matching the metric
+- Fill width computed from data (capped at 100%)
+
+#### Size Variants
+
+| Variant | Height | Usage                                              |
+| ------- | ------ | -------------------------------------------------- |
+| Thin    | `h-1.5`| Revenue stream rankings, compact lists             |
+| Default | `h-2`  | Margin profiles, expense subcategory bars          |
+| Medium  | `h-3`  | COGS waterfall items                               |
+| Thick   | `h-4`  | Top-level totals (Revenue bar, Gross Profit bar)   |
+
+#### Conditional Fill Colors
+
+For expense/budget comparison bars, use dynamic color based on status:
+
+```tsx
+background: actual > budget ? '#ef4444' : '#10b981'
+// Red if over budget, green if under
+```
+
+---
+
+### 2.14 Page Headers
+
+Most pages follow a consistent header pattern with title, subtitle, and optional action pills.
+
+#### Standard Page Header
+
+```html
+<div class="flex items-center justify-between">
+  <div>
+    <h2 class="text-lg font-semibold text-white">Page Title</h2>
+    <p class="text-sm text-gray-500">Descriptive subtitle for context</p>
+  </div>
+  <div class="flex gap-2">
+    <!-- Action pills / badges -->
+    <span class="px-3 py-1 bg-blue-500/15 text-blue-400 text-xs rounded-full
+                 border border-blue-500/30">Entity Badge</span>
+  </div>
+</div>
+```
+
+#### Page Header with Icon
+
+Used for tool pages like Scenario Modeler:
+
+```html
+<div class="flex items-center gap-3">
+  <div class="p-2.5 rounded-xl bg-purple-500/15 text-purple-400">
+    <SlidersHorizontal size={20} />
+  </div>
+  <div>
+    <h2 class="text-lg font-semibold text-white">Tool Name</h2>
+    <p class="text-sm text-gray-500">Supporting description</p>
+  </div>
+</div>
+```
+
+#### Page Header with Alert Counts
+
+Used on the Cash Flow Tracker:
+
+```html
+<div class="flex gap-3">
+  <div class="flex items-center gap-2 px-3 py-1.5 bg-red-500/10 text-red-400
+              text-xs rounded-full border border-red-500/20">
+    <AlertTriangle size={12} /> 3 Pitfalls
+  </div>
+  <div class="flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 text-emerald-400
+              text-xs rounded-full border border-emerald-500/20">
+    <TrendingUp size={12} /> 2 Financing Opportunities
+  </div>
+</div>
+```
+
+---
+
+### 2.15 Interactive Drill-Down Panels
+
+Used in Revenue Analysis, Expense Analysis, and Cash Flow Tracker. A card whose content changes based on the user's selection elsewhere on the page.
+
+#### Pattern
+
+```html
+<Card
+  title={selected ? `${selected.name} — Detail` : 'Select an Item'}
+  subtitle={selected ? 'Contextual info' : 'Click on a row or chart element'}
+>
+  {selected ? (
+    <div><!-- Detail content --></div>
+  ) : (
+    <div class="flex items-center justify-center h-[280px] text-gray-500 text-sm">
+      Click an item to view details
+    </div>
+  )}
+</Card>
+```
+
+**Rules:**
+- Card title dynamically updates to reflect what's selected
+- Subtitle provides contextual info (e.g., date range)
+- Empty state is a centered prompt (no icon, just text)
+- Standard height: `h-[280px]` or `h-[300px]` for consistency with adjacent charts
+
+---
+
+### 2.16 Recommendation Cards
+
+A specialized card variant used on the Recommendations page.
+
+```html
+<div class="rounded-xl border p-5 bg-[#1a2235] border-amber-500/30">
+  <!-- Header: priority badge + category + effort -->
+  <div class="flex items-start justify-between mb-3">
+    <div class="flex items-center gap-2">
+      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase
+                   text-amber-400 bg-amber-500/15 border-amber-500/30">
+        short-term
+      </span>
+      <span class="text-xs text-gray-500">Category</span>
+    </div>
+    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold
+                 text-emerald-400 bg-emerald-500/15">
+      low effort
+    </span>
+  </div>
+
+  <!-- Title with icon -->
+  <h4 class="text-sm font-semibold text-white mb-2 flex items-center gap-2">
+    <Lightbulb size={14} class="text-amber-400" />
+    Recommendation Title
+  </h4>
+
+  <!-- Description -->
+  <p class="text-xs text-gray-400 mb-4 leading-relaxed">Description text...</p>
+
+  <!-- Impact sub-section -->
+  <div class="flex items-start gap-2 bg-[#0a0e1a] rounded-lg p-3">
+    <ArrowRight size={12} class="text-blue-400 mt-0.5 shrink-0" />
+    <div>
+      <p class="text-[10px] font-semibold uppercase text-gray-500 mb-0.5">Expected Impact</p>
+      <p class="text-xs text-gray-300">Impact description</p>
+    </div>
+  </div>
+
+  <!-- Optional: Savings sub-section -->
+  <div class="flex items-start gap-2 bg-emerald-500/5 rounded-lg p-3 mt-2">
+    <DollarSign size={12} class="text-emerald-400 mt-0.5 shrink-0" />
+    <div>
+      <p class="text-[10px] font-semibold uppercase text-gray-500 mb-0.5">Potential Savings</p>
+      <p class="text-xs text-emerald-400">$50K annually</p>
+    </div>
+  </div>
+</div>
+```
+
+**Border color** matches the recommendation's priority (red/amber/blue/purple at 30% opacity).
+
+---
+
+### 2.17 Info Panels
+
+Used inside modals and forms to display structured reference information.
+
+```html
+<div class="bg-[#0a0e1a] border border-[#2a3654] rounded-lg p-4">
+  <h3 class="text-sm font-medium text-gray-300 mb-2">Panel Title</h3>
+  <ul class="text-xs text-gray-500 space-y-1">
+    <li>&bull; <span class="text-gray-400">Term</span> &mdash; Description</li>
+  </ul>
+</div>
+```
+
+- Deepest background surface (`#0a0e1a`)
+- Standard border, `rounded-lg`, 16px padding
+- Title: 14px medium gray-300
+- List items: 12px gray-500 with gray-400 terms
+
+---
+
+### 2.18 Color Dot Legends
+
+Used below charts to label data series. Two variants:
+
+#### Inline Legend Row (below chart)
+
+```html
+<div class="flex gap-6 mt-3 text-xs text-gray-500">
+  <span class="flex items-center gap-2">
+    <span class="w-3 h-3 rounded-full bg-red-500"></span> Pitfall Week
+  </span>
+  <span class="flex items-center gap-2">
+    <span class="w-3 h-3 rounded-full bg-emerald-500"></span> Opportunity
+  </span>
+</div>
+```
+
+- Dot: `w-3 h-3 rounded-full` (12px)
+- Text: 12px gray-500
+- Horizontal layout with `gap-6`
+
+#### Interactive Legend List (inside card)
+
+```html
+<div class="space-y-1.5 mt-2">
+  <div class="flex items-center justify-between text-xs px-2 py-1 rounded
+              cursor-pointer hover:bg-[#1f2a42]">
+    <div class="flex items-center gap-2">
+      <div class="w-2.5 h-2.5 rounded-full" style="background: #3b82f6"></div>
+      <span class="text-gray-300">Series Name</span>
+    </div>
+    <span class="text-gray-400">42.5%</span>
+  </div>
+</div>
+```
+
+- Dot: `w-2.5 h-2.5 rounded-full` (10px)
+- Clickable with hover state and selected state (`bg-blue-500/10`)
+- Shows name + percentage
+
+---
+
+### 2.19 Sticky Table Columns
+
+For wide tables that scroll horizontally (e.g., 13-Week Cash Flow), pin the first column:
+
+```html
+<th class="... sticky left-0 bg-[#111827]">Week</th>
+<!-- In body rows: -->
+<td class="... sticky left-0 bg-[#1a2235]">W1</td>
+```
+
+- Use `sticky left-0` with an explicit background to prevent content bleeding through
+- Header background matches header tint (`#111827`)
+- Body background matches card surface (`#1a2235`)
+
+---
+
+### 2.20 Conditional Row Tinting
+
+Table rows can be tinted based on data status:
+
+```html
+<!-- Pitfall / danger row -->
+<tr class="... bg-red-500/5">
+
+<!-- Opportunity / positive row -->
+<tr class="... bg-emerald-500/5">
+
+<!-- Selected row -->
+<tr class="... ring-1 ring-blue-500/50">
+```
+
+- Use `/5` (5% opacity) for subtle background tints — never brighter
+- Selected state uses a 1px ring at 50% opacity instead of background color
+- Hover effect (`hover:bg-[#1f2a42]`) still applies on top of tints
+
+---
+
+### 2.21 Table Status Indicator Dots
+
+Simple colored dots used in table status columns:
+
+```html
+<span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span> <!-- On budget -->
+<span class="inline-block w-2 h-2 rounded-full bg-red-400"></span>     <!-- Over budget -->
+```
+
+- 8px diameter, fully rounded
+- Emerald for favorable, red for unfavorable
+- Centered in the table cell
+
+---
+
 ## 3. Responsive Behavior
 
 ### 3.1 Breakpoints
@@ -1041,6 +1391,206 @@ For dynamic content updates (e.g., scenario modeler results, connection status):
   Connected successfully!
 </div>
 ```
+
+---
+
+## 5. Data Formatting & Number Standards
+
+Consistent number formatting is critical for a finance dashboard. All formatting
+utilities live in `src/utils/formatters.ts`.
+
+### 5.1 Currency
+
+| Context                | Format             | Example        | Function                      |
+| ---------------------- | ------------------ | -------------- | ----------------------------- |
+| Table cells            | Full dollar, no cents | `$1,234,567` | `formatCurrency(value)`       |
+| KPI cards / compact    | Abbreviated        | `$1.2M`, `$45K`| `formatCurrency(value, true)` |
+| Negative amounts       | Minus prefix       | `-$23,456`     | Intl.NumberFormat handles sign|
+| Variance (favorable)   | Plus prefix         | `+$12,345`     | Manual `+` prefix             |
+
+**Rules:**
+- Always use USD (`$`) — no currency code suffix
+- No decimal places for whole dollar amounts
+- Compact format uses `K` (thousands) and `M` (millions) with 1 decimal
+- Right-align all currency values in tables
+
+### 5.2 Percentages
+
+| Context            | Format             | Example     | Function                  |
+| ------------------ | ------------------ | ----------- | ------------------------- |
+| Variance badges    | ±, 1 decimal       | `+5.2%`     | `formatPercent(value)`    |
+| Margin displays    | 1 decimal           | `60.0%`     | `value.toFixed(1) + '%'` |
+| Table variance col | ±, 1 decimal       | `-2.3%`     | `formatPercent(value)`    |
+
+**Rules:**
+- Positive variances always show `+` prefix
+- 1 decimal place standard, never 0 or 2+
+- Right-align in tables
+
+### 5.3 Ratios & Multiples
+
+- Display with 2 decimal places and `x` suffix: `1.82x`
+- Used for Current Ratio, Debt-to-Equity, etc.
+
+### 5.4 Dates & Periods
+
+- Month labels in charts: three-letter abbreviation (`Jan`, `Feb`, etc.)
+- Period labels: `For the period ending December 2025`
+- Timestamps (footer): `new Date().toLocaleString()` — system locale
+- Week labels: `W1`, `W2`, etc. with date range (`Jan 6 — Jan 10`)
+
+### 5.5 Number Alignment in Tables
+
+- All numeric columns: `text-right`
+- Currency columns: consistent width via `w-24` utility
+- Variance columns: consistent width via `w-24`
+- Use tabular-nums (font-variant-numeric) if available for column alignment
+
+---
+
+## 6. Motion & Animation
+
+### 6.1 Transitions
+
+All interactive state changes use CSS transitions:
+
+| Property           | Duration | Easing  | Tailwind                        |
+| ------------------ | -------- | ------- | ------------------------------- |
+| Color changes      | 150ms    | ease    | `transition-colors`             |
+| Layout / size      | 200ms    | ease    | `transition-all duration-200`   |
+| Sidebar collapse   | 200ms    | ease    | `transition-all duration-200`   |
+
+**Rule:** Never exceed 200ms for UI transitions. The dashboard should feel snappy and responsive — finance users expect immediacy.
+
+### 6.2 Animations
+
+| Animation         | Tailwind          | Usage                               |
+| ----------------- | ----------------- | ----------------------------------- |
+| Skeleton pulse    | `animate-pulse`   | Loading placeholder shimmer         |
+| Spinner rotation  | `animate-spin`    | `Loader2` icon while loading        |
+| Slide-in right    | custom keyframes  | Toast notifications, slide-over panels |
+
+#### Custom Keyframes (add to CSS if needed)
+
+```css
+@keyframes slide-in-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+.animate-slide-in-right {
+  animation: slide-in-right 200ms ease-out;
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+.animate-fade-out {
+  animation: fade-out 150ms ease-in forwards;
+}
+```
+
+### 6.3 Animation Principles
+
+- **No animation on initial page load** — data renders instantly, no entrance effects
+- **Transitions on interaction only** — hover, click, focus state changes
+- **Respect prefers-reduced-motion** — wrap animations in `@media (prefers-reduced-motion: no-preference)`
+- **Charts**: Recharts handles its own animation. Disable chart entrance animation on page switches for speed (`isAnimationActive={false}` after first render)
+
+---
+
+## 7. Professional Trust & UX Principles
+
+This section defines design principles that make the dashboard feel professional
+and trustworthy — essential for a finance tool used by freelancers and small
+business owners managing real money.
+
+### 7.1 Credibility Signals
+
+- **Precision in numbers** — Never round ambiguously. If a margin is 60.03%, show `60.0%` not `60%`. Precision signals competence.
+- **Consistent formatting** — Every dollar amount, percentage, and date on the same page follows the same format. Mixed formats erode trust.
+- **Source attribution** — The footer shows data source ("Sheets Connected" vs. "Demo Data") and last refresh timestamp. Users should always know where data comes from.
+- **No fake data in production** — Demo data is clearly labeled with an amber "Demo Data" indicator. The UI never hides that it's showing sample numbers.
+
+### 7.2 Data Density
+
+Finance dashboards should be **information-dense without feeling cluttered**:
+
+- **Cards over paragraphs** — Present numbers in structured cards, not prose
+- **Tables for detail, charts for trends** — Every chart-heavy section pairs with a detailed table below it
+- **Compact spacing for financial tables** — Use `py-2.5 px-4` (not `py-4 px-6`) to show more rows without scrolling
+- **Horizontal scroll over truncation** — Never truncate financial numbers. Use `overflow-x-auto` and let the table be as wide as it needs to be
+- **6 KPIs visible at a glance** — The executive summary row shows all key metrics without scrolling on desktop
+
+### 7.3 Visual Hierarchy for Finance
+
+1. **KPI cards** (biggest numbers, top of page) — what's the headline?
+2. **Charts** (trends and distributions) — what's the story?
+3. **Tables** (exact numbers with variance) — what are the details?
+4. **Insights / recommendations** (prose + actionable badges) — what should I do?
+
+This top-to-bottom flow is maintained on every page.
+
+### 7.4 Color Meaning Consistency
+
+**Never break the color-to-meaning mapping:**
+
+| Color    | Always Means                        | Never Means         |
+| -------- | ----------------------------------- | ------------------- |
+| Green    | Favorable, positive, under budget   | Danger, attention   |
+| Red      | Unfavorable, negative, over budget  | Success, go-ahead   |
+| Amber    | Warning, caution, moderate concern  | Success, info       |
+| Blue     | Primary action, neutral data, info  | Danger, error       |
+| Purple   | Accent, branding, supplementary     | Error, warning      |
+
+The **inverted variance** pattern (where negative is good — e.g., expenses under budget) must be handled explicitly in code via the `inverted` prop on `VarianceBadge`, never by swapping colors.
+
+### 7.5 Error & Edge Case UX
+
+Finance users expect reliability. Handle every state:
+
+| State                   | What to show                                            |
+| ----------------------- | ------------------------------------------------------- |
+| Loading                 | Skeleton matching the card shape (never a blank card)   |
+| No data (first use)     | Friendly empty state with setup instructions            |
+| Partial data            | Show what's available, gray out missing sections        |
+| API/connection error    | Red error with retry button, preserve last known data   |
+| Zero values             | Show `—` (em dash) not `$0` for genuinely empty fields  |
+| Negative net income     | Red text, red icon — make it unmissable                 |
+| All items at zero var.  | Show "All on Budget" positive confirmation              |
+
+### 7.6 Responsive Priorities
+
+When screen space shrinks, prioritize in this order:
+
+1. **KPI headline numbers** — always visible, never truncated
+2. **Table data** — allow horizontal scroll, never hide columns
+3. **Charts** — stack vertically, reduce height if needed
+4. **Legends and subtitles** — can be collapsed or hidden on mobile
+5. **Sidebar labels** — collapse to icons-only first
+
+### 7.7 Print & Export Considerations
+
+When implementing print/export features:
+
+- Use `@media print` to switch to a white background with dark text
+- Hide sidebar navigation, footer, and interactive controls
+- Ensure charts render as static images (Recharts supports this)
+- Add page headers with company name, report title, and generated date
+- Include "Generated from Neovation FP&A Dashboard" attribution
+
+### 7.8 Dark Theme & Future Light Mode
+
+The dashboard is **dark-first** by design. The JOY module interface accepts a `theme` prop
+(`'dark' | 'light'`) for future light mode support.
+
+When implementing light mode:
+
+- Swap CSS custom properties (all `--neo-*` values)
+- Background: white (`#ffffff`) → card: `#f8fafc` → border: `#e2e8f0`
+- Text: dark grays instead of light grays
+- Semantic colors remain the same hue but shift to 600/700 shades for contrast
+- Never allow a mixed mode — entire UI switches atomically
 
 ---
 
