@@ -71,7 +71,7 @@ export function DashboardLayout({ activeTab, onTabChange, isConnected, children 
     <div className="min-h-screen bg-[#0a0e1a] flex">
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 h-screen z-50 flex flex-col border-r border-[#2a3654] bg-[#111827] transition-all duration-200 ${
+        className={`sticky top-0 h-screen z-50 shrink-0 flex flex-col border-r border-[#2a3654] bg-[#111827] transition-all duration-200 ${
           collapsed ? 'w-[60px]' : 'w-[220px]'
         }`}
       >
@@ -160,9 +160,7 @@ export function DashboardLayout({ activeTab, onTabChange, isConnected, children 
 
       {/* Main area */}
       <div
-        className={`flex-1 flex flex-col min-h-screen transition-all duration-200 ${
-          collapsed ? 'ml-[60px]' : 'ml-[220px]'
-        }`}
+        className="flex-1 flex flex-col min-h-screen min-w-0 transition-all duration-200"
       >
         {/* Main Content */}
         <main className="flex-1 max-w-[1920px] w-full mx-auto px-6 py-6">
