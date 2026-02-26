@@ -59,3 +59,69 @@ body {
 .recharts-tooltip-item {
   color: var(--neo-text-secondary) !important;
 }
+
+/* ============================================================
+   Custom animations
+   ============================================================ */
+@keyframes slide-in-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 200ms ease-out;
+}
+
+.animate-fade-out {
+  animation: fade-out 150ms ease-in forwards;
+}
+
+/* ============================================================
+   Reduced motion: respect user OS preference
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   Focus-visible: ensure visible keyboard focus on all surfaces
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--neo-accent-blue);
+  outline-offset: 2px;
+}
+
+/* Override for elements that explicitly manage their own focus ring */
+[class*="focus-visible:ring"] {
+  outline: none;
+}
+
+/* ============================================================
+   Print styles
+   ============================================================ */
+@media print {
+  body {
+    background: #fff;
+    color: #111;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  aside, footer, .no-print {
+    display: none !important;
+  }
+  main {
+    margin-left: 0 !important;
+  }
+}

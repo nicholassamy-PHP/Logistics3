@@ -69,8 +69,17 @@ export function DashboardLayout({ activeTab, onTabChange, isConnected, children 
 
   return (
     <div className="min-h-screen bg-[#0a0e1a] flex">
+      {/* Skip to content */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg focus:text-sm focus:font-medium"
+      >
+        Skip to main content
+      </a>
+
       {/* Sidebar */}
       <aside
+        aria-label="Main navigation"
         className={`fixed top-0 left-0 h-screen z-50 flex flex-col border-r border-[#2a3654] bg-[#111827] transition-all duration-200 ${
           collapsed ? 'w-[60px]' : 'w-[220px]'
         }`}
@@ -78,7 +87,7 @@ export function DashboardLayout({ activeTab, onTabChange, isConnected, children 
         {/* Logo area */}
         <div className="flex items-center gap-3 px-3 py-4 border-b border-[#2a3654] shrink-0">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shrink-0">
-            <span className="text-white font-bold text-base">N</span>
+            <span className="text-white font-bold text-base" aria-hidden="true">N</span>
           </div>
           {!collapsed && (
             <div className="overflow-hidden">
@@ -89,11 +98,11 @@ export function DashboardLayout({ activeTab, onTabChange, isConnected, children 
         </div>
 
         {/* Nav groups */}
-        <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-4">
+        <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-4" aria-label="Dashboard sections">
           {groups.map((group) => (
-            <div key={group.label}>
+            <div key={group.label} role="group" aria-label={group.label}>
               {!collapsed && (
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-600 px-2 mb-1.5">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-600 px-2 mb-1.5" aria-hidden="true">
                   {group.label}
                 </p>
               )}
@@ -103,7 +112,9 @@ export function DashboardLayout({ activeTab, onTabChange, isConnected, children 
                     key={tab.id}
                     onClick={() => onTabChange(tab.id)}
                     title={collapsed ? tab.label : undefined}
-                    className={`w-full flex items-center gap-2.5 rounded-lg transition-all ${
+                    aria-current={activeTab === tab.id ? 'page' : undefined}
+                    aria-label={collapsed ? tab.label : undefined}
+                    className={`w-full flex items-center gap-2.5 rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827] ${
                       collapsed ? 'justify-center px-0 py-2.5' : 'px-2.5 py-2'
                     } ${
                       activeTab === tab.id
@@ -111,7 +122,7 @@ export function DashboardLayout({ activeTab, onTabChange, isConnected, children 
                         : 'text-gray-400 hover:text-gray-200 hover:bg-[#1a2235]'
                     }`}
                   >
-                    <span className="shrink-0">{tab.icon}</span>
+                    <span className="shrink-0" aria-hidden="true">{tab.icon}</span>
                     {!collapsed && (
                       <span className="text-[13px] font-medium truncate">{tab.shortLabel}</span>
                     )}
@@ -125,34 +136,36 @@ export function DashboardLayout({ activeTab, onTabChange, isConnected, children 
         {/* Sidebar footer */}
         <div className="border-t border-[#2a3654] p-2 space-y-1 shrink-0">
           <div
+            role="status"
             className={`flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-medium ${
               isConnected
                 ? 'text-emerald-400'
                 : 'text-amber-400'
             } ${collapsed ? 'justify-center' : ''}`}
-            title={isConnected ? 'Google Sheets Connected' : 'Demo Data'}
+            title={isConnected ? 'Google Sheets Connected' : 'Using Demo Data'}
           >
-            <Database size={14} className="shrink-0" />
+            <Database size={14} className="shrink-0" aria-hidden="true" />
             {!collapsed && <span>{isConnected ? 'Sheets Connected' : 'Demo Data'}</span>}
           </div>
           <button
             onClick={() => setShowConfig(true)}
-            title="Settings"
-            className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-gray-500 hover:text-gray-300 hover:bg-[#1a2235] transition-colors ${
+            aria-label="Open settings"
+            className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-gray-500 hover:text-gray-300 hover:bg-[#1a2235] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827] ${
               collapsed ? 'justify-center' : ''
             }`}
           >
-            <Settings size={14} className="shrink-0" />
+            <Settings size={14} className="shrink-0" aria-hidden="true" />
             {!collapsed && <span className="text-[11px]">Settings</span>}
           </button>
           <button
             onClick={() => setCollapsed(!collapsed)}
-            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-gray-500 hover:text-gray-300 hover:bg-[#1a2235] transition-colors ${
+            aria-expanded={!collapsed}
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-gray-500 hover:text-gray-300 hover:bg-[#1a2235] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827] ${
               collapsed ? 'justify-center' : ''
             }`}
           >
-            {collapsed ? <PanelLeftOpen size={14} /> : <PanelLeftClose size={14} />}
+            {collapsed ? <PanelLeftOpen size={14} aria-hidden="true" /> : <PanelLeftClose size={14} aria-hidden="true" />}
             {!collapsed && <span className="text-[11px]">Collapse</span>}
           </button>
         </div>
@@ -165,7 +178,7 @@ export function DashboardLayout({ activeTab, onTabChange, isConnected, children 
         }`}
       >
         {/* Main Content */}
-        <main className="flex-1 max-w-[1920px] w-full mx-auto px-6 py-6">
+        <main id="main-content" className="flex-1 max-w-[1920px] w-full mx-auto px-6 py-6">
           {children}
         </main>
 
