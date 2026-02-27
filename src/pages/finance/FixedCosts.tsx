@@ -32,8 +32,8 @@ export function FixedCosts() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">Fixed Costs Management</h1>
-        <p className="text-sm text-gray-400 mt-1">Recurring operational costs, leases, contracts, and overhead</p>
+        <h2 className="text-lg font-semibold text-white">Fixed Costs Management</h2>
+        <p className="text-sm text-gray-500">Recurring operational costs, leases, contracts, and overhead</p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -113,14 +113,14 @@ export function FixedCosts() {
           <table className="w-full text-[12px]">
             <thead>
               <tr className="border-b border-[#2a3654] text-gray-500 uppercase text-[10px]">
-                <th className="text-left py-2.5 px-4">Item</th>
-                <th className="text-left py-2.5 px-3">Category</th>
-                <th className="text-left py-2.5 px-3">Vendor</th>
-                <th className="text-right py-2.5 px-3">Amount</th>
-                <th className="text-center py-2.5 px-3">Frequency</th>
-                <th className="text-right py-2.5 px-3">Monthly Eq.</th>
-                <th className="text-center py-2.5 px-3">Auto-Renew</th>
-                <th className="text-left py-2.5 px-3">Notes</th>
+                <th scope="col" className="text-left py-2.5 px-4">Item</th>
+                <th scope="col" className="text-left py-2.5 px-3">Category</th>
+                <th scope="col" className="text-left py-2.5 px-3">Vendor</th>
+                <th scope="col" className="text-right py-2.5 px-3">Amount</th>
+                <th scope="col" className="text-center py-2.5 px-3">Frequency</th>
+                <th scope="col" className="text-right py-2.5 px-3">Monthly Eq.</th>
+                <th scope="col" className="text-center py-2.5 px-3">Auto-Renew</th>
+                <th scope="col" className="text-left py-2.5 px-3">Notes</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#2a3654]">

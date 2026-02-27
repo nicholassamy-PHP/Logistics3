@@ -85,7 +85,8 @@ export function DashboardLayout({ activeTab, onTabChange, isConnected, children 
             <button
               onClick={() => setShowConfig(true)}
               title="Settings"
-              className="p-1.5 rounded-lg text-gray-500 hover:text-gray-300 hover:bg-[#1a2235] transition-colors"
+              aria-label="Settings"
+              className="p-1.5 rounded-lg text-gray-500 hover:text-gray-300 hover:bg-[#1a2235] transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827]"
             >
               <Settings size={15} />
             </button>

@@ -56,7 +56,7 @@ export function SheetsConfigModal({ onClose }: SheetsConfigModalProps) {
       <div className="bg-[#1a2235] border border-[#2a3654] rounded-2xl w-full max-w-xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-5">
           <h2 className="text-lg font-semibold text-white">Connect to Google Sheets</h2>
-          <button onClick={onClose} className="p-1 text-gray-400 hover:text-white">
+          <button onClick={onClose} aria-label="Close dialog" className="p-1 text-gray-400 hover:text-white focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1a2235] rounded-lg">
             <X size={20} />
           </button>
         </div>

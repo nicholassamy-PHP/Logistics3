@@ -40,6 +40,14 @@ const categoryCounts = Array.from(new Set(riskFlags.map(r => r.category))).map(c
 export function RisksAndFlags() {
   return (
     <div className="space-y-6">
+      {/* Page Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-lg font-semibold text-white">Risks & Flags</h2>
+          <p className="text-sm text-gray-500">Risk alerts & mitigation tracking</p>
+        </div>
+      </div>
+
       {/* Summary */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {severityCounts.map((item) => (

@@ -25,6 +25,14 @@ export function Recommendations() {
 
   return (
     <div className="space-y-6">
+      {/* Page Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-lg font-semibold text-white">Action Items & Recommendations</h2>
+          <p className="text-sm text-gray-500">Strategic recommendations by priority</p>
+        </div>
+      </div>
+
       {/* Summary */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {priorities.map((p) => {

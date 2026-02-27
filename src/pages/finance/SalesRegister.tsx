@@ -25,8 +25,8 @@ export function SalesRegister() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">Sales Register</h1>
-        <p className="text-sm text-gray-400 mt-1">Revenue tracking, invoicing, and sales performance</p>
+        <h2 className="text-lg font-semibold text-white">Sales Register</h2>
+        <p className="text-sm text-gray-500">Revenue tracking, invoicing, and sales performance</p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -97,14 +97,14 @@ export function SalesRegister() {
           <table className="w-full text-[12px]">
             <thead>
               <tr className="border-b border-[#2a3654] text-gray-500 uppercase text-[10px]">
-                <th className="text-left py-2.5 px-4">Trip #</th>
-                <th className="text-left py-2.5 px-3">Client</th>
-                <th className="text-left py-2.5 px-3">Route</th>
-                <th className="text-right py-2.5 px-3">Revenue</th>
-                <th className="text-right py-2.5 px-3">Cost</th>
-                <th className="text-right py-2.5 px-3">Profit</th>
-                <th className="text-right py-2.5 px-3">Margin</th>
-                <th className="text-center py-2.5 px-3">Status</th>
+                <th scope="col" className="text-left py-2.5 px-4">Trip #</th>
+                <th scope="col" className="text-left py-2.5 px-3">Client</th>
+                <th scope="col" className="text-left py-2.5 px-3">Route</th>
+                <th scope="col" className="text-right py-2.5 px-3">Revenue</th>
+                <th scope="col" className="text-right py-2.5 px-3">Cost</th>
+                <th scope="col" className="text-right py-2.5 px-3">Profit</th>
+                <th scope="col" className="text-right py-2.5 px-3">Margin</th>
+                <th scope="col" className="text-center py-2.5 px-3">Status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#2a3654]">

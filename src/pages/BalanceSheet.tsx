@@ -47,6 +47,14 @@ const periodComparison = [
 export function BalanceSheet() {
   return (
     <div className="space-y-6">
+      {/* Page Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-lg font-semibold text-white">Balance Sheet</h2>
+          <p className="text-sm text-gray-500">Assets, liabilities & equity</p>
+        </div>
+      </div>
+
       {/* Key Ratios */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <div className="bg-[#1a2235] border border-[#2a3654] rounded-xl p-5">
@@ -127,11 +135,11 @@ export function BalanceSheet() {
           <table className="w-full text-sm">
             <thead>
               <tr className="text-xs text-gray-500 border-b border-[#2a3654] bg-[#111827]/50">
-                <th className="text-left py-3 px-5 font-medium w-[40%]">Line Item</th>
-                <th className="text-right py-3 px-5 font-medium">Current Period</th>
-                <th className="text-right py-3 px-5 font-medium">Prior Period</th>
-                <th className="text-right py-3 px-5 font-medium">$ Change</th>
-                <th className="text-right py-3 px-5 font-medium">% Change</th>
+                <th scope="col" className="text-left py-3 px-5 font-medium w-[40%]">Line Item</th>
+                <th scope="col" className="text-right py-3 px-5 font-medium">Current Period</th>
+                <th scope="col" className="text-right py-3 px-5 font-medium">Prior Period</th>
+                <th scope="col" className="text-right py-3 px-5 font-medium">$ Change</th>
+                <th scope="col" className="text-right py-3 px-5 font-medium">% Change</th>
               </tr>
             </thead>
             <tbody>

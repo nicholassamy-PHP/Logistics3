@@ -21,14 +21,14 @@ export function PLStatement() {
           <table className="w-full text-sm">
             <thead>
               <tr className="text-xs text-gray-500 border-b border-[#2a3654] bg-[#111827]/50">
-                <th className="text-left py-3 px-5 font-medium w-[40%]">Line Item</th>
-                <th className="text-right py-3 px-5 font-medium">Current Month</th>
-                <th className="text-right py-3 px-5 font-medium">Month Budget</th>
-                <th className="text-right py-3 px-5 font-medium">Month Var.</th>
-                <th className="text-right py-3 px-5 font-medium">YTD Actual</th>
-                <th className="text-right py-3 px-5 font-medium">YTD Budget</th>
-                <th className="text-right py-3 px-5 font-medium">YTD Var.</th>
-                <th className="text-right py-3 px-5 font-medium">YTD Var. %</th>
+                <th scope="col" className="text-left py-3 px-5 font-medium w-[40%]">Line Item</th>
+                <th scope="col" className="text-right py-3 px-5 font-medium">Current Month</th>
+                <th scope="col" className="text-right py-3 px-5 font-medium">Month Budget</th>
+                <th scope="col" className="text-right py-3 px-5 font-medium">Month Var.</th>
+                <th scope="col" className="text-right py-3 px-5 font-medium">YTD Actual</th>
+                <th scope="col" className="text-right py-3 px-5 font-medium">YTD Budget</th>
+                <th scope="col" className="text-right py-3 px-5 font-medium">YTD Var.</th>
+                <th scope="col" className="text-right py-3 px-5 font-medium">YTD Var. %</th>
               </tr>
             </thead>
             <tbody>

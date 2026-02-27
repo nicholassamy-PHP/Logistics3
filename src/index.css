@@ -59,3 +59,29 @@ body {
 .recharts-tooltip-item {
   color: var(--neo-text-secondary) !important;
 }
+
+/* Firefox scrollbar support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--neo-border) var(--neo-bg-secondary);
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print stylesheet */
+@media print {
+  header, footer, nav, button { display: none !important; }
+  body { background: white !important; color: #111 !important; }
+  .bg-\[\#1a2235\] { background: white !important; border: 1px solid #e5e7eb !important; }
+  table { page-break-inside: avoid; }
+  tr { page-break-inside: avoid; }
+  * { color: #111 !important; }
+  .text-emerald-400 { color: #059669 !important; }
+  .text-red-400 { color: #dc2626 !important; }
+}

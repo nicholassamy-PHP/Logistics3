@@ -30,8 +30,8 @@ export function SalesPipeline() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">Sales Pipeline</h1>
-        <p className="text-sm text-gray-400 mt-1">Funnel management, quarterly forecasting, and deal tracking</p>
+        <h2 className="text-lg font-semibold text-white">Sales Pipeline</h2>
+        <p className="text-sm text-gray-500">Funnel management, quarterly forecasting, and deal tracking</p>
       </div>
 
       {/* Funnel KPIs */}
@@ -139,15 +139,15 @@ export function SalesPipeline() {
           <table className="w-full text-[12px]">
             <thead>
               <tr className="border-b border-[#2a3654] text-gray-500 uppercase text-[10px]">
-                <th className="text-left py-2.5 px-4">Deal</th>
-                <th className="text-left py-2.5 px-3">Client</th>
-                <th className="text-center py-2.5 px-3">Stage</th>
-                <th className="text-right py-2.5 px-3">Value</th>
-                <th className="text-right py-2.5 px-3">Monthly</th>
-                <th className="text-center py-2.5 px-3">Prob</th>
-                <th className="text-right py-2.5 px-3">Weighted</th>
-                <th className="text-center py-2.5 px-3">Close</th>
-                <th className="text-left py-2.5 px-3">Next Action</th>
+                <th scope="col" className="text-left py-2.5 px-4">Deal</th>
+                <th scope="col" className="text-left py-2.5 px-3">Client</th>
+                <th scope="col" className="text-center py-2.5 px-3">Stage</th>
+                <th scope="col" className="text-right py-2.5 px-3">Value</th>
+                <th scope="col" className="text-right py-2.5 px-3">Monthly</th>
+                <th scope="col" className="text-center py-2.5 px-3">Prob</th>
+                <th scope="col" className="text-right py-2.5 px-3">Weighted</th>
+                <th scope="col" className="text-center py-2.5 px-3">Close</th>
+                <th scope="col" className="text-left py-2.5 px-3">Next Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#2a3654]">

@@ -52,8 +52,8 @@ export function LogisticsDashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">Logistics Command Center</h1>
-        <p className="text-sm text-gray-400 mt-1">Real-time overview of fleet, operations, and performance</p>
+        <h2 className="text-lg font-semibold text-white">Logistics Command Center</h2>
+        <p className="text-sm text-gray-500">Real-time overview of fleet, operations, and performance</p>
       </div>
 
       {/* KPI Grid */}

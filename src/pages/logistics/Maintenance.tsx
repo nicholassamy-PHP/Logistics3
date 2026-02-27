@@ -31,8 +31,8 @@ export function Maintenance() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">Fleet Maintenance</h1>
-        <p className="text-sm text-gray-400 mt-1">Preventive maintenance, repairs, and service scheduling</p>
+        <h2 className="text-lg font-semibold text-white">Fleet Maintenance</h2>
+        <p className="text-sm text-gray-500">Preventive maintenance, repairs, and service scheduling</p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -69,12 +69,12 @@ export function Maintenance() {
               <table className="w-full text-[12px]">
                 <thead>
                   <tr className="border-b border-[#2a3654] text-gray-500 uppercase text-[10px]">
-                    <th className="text-left py-2.5 px-4">Date</th>
-                    <th className="text-left py-2.5 px-3">Truck</th>
-                    <th className="text-left py-2.5 px-3">Type</th>
-                    <th className="text-left py-2.5 px-3">Description</th>
-                    <th className="text-right py-2.5 px-3">Cost</th>
-                    <th className="text-center py-2.5 px-3">Status</th>
+                    <th scope="col" className="text-left py-2.5 px-4">Date</th>
+                    <th scope="col" className="text-left py-2.5 px-3">Truck</th>
+                    <th scope="col" className="text-left py-2.5 px-3">Type</th>
+                    <th scope="col" className="text-left py-2.5 px-3">Description</th>
+                    <th scope="col" className="text-right py-2.5 px-3">Cost</th>
+                    <th scope="col" className="text-center py-2.5 px-3">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#2a3654]">

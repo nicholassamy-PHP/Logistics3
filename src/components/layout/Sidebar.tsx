@@ -126,9 +126,9 @@ export function Sidebar({ activeTab, onTabChange, isConnected, onOpenSettings, c
     <aside className={`fixed top-0 left-0 bottom-0 z-50 bg-[#111827] border-r border-[#2a3654] flex flex-col transition-all duration-300 ${collapsed ? 'w-16' : 'w-56'}`}>
       {/* Logo */}
       <div className="flex items-center gap-2.5 px-4 h-14 border-b border-[#2a3654] shrink-0">
-        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shrink-0 cursor-pointer" onClick={onToggleCollapse}>
+        <button className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827]" onClick={onToggleCollapse} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
           <span className="text-white font-bold text-sm">N</span>
-        </div>
+        </button>
         {!collapsed && (
           <div className="min-w-0">
             <span className="text-sm font-bold text-white whitespace-nowrap block">Neovation</span>
@@ -183,14 +183,15 @@ export function Sidebar({ activeTab, onTabChange, isConnected, onOpenSettings, c
 
       {/* Bottom section */}
       <div className="border-t border-[#2a3654] p-3 space-y-2 shrink-0">
-        <div className={`flex items-center gap-1.5 text-[11px] font-medium ${isConnected ? 'text-emerald-400' : 'text-amber-400'}`}>
+        <div className={`flex items-center gap-1.5 text-[11px] font-medium ${isConnected ? 'text-emerald-400' : 'text-amber-400'}`} aria-label={isConnected ? 'Google Sheets Connected' : 'Demo Data'}>
           <Database size={13} className="shrink-0" />
           {!collapsed && <span>{isConnected ? 'Connected' : 'Demo Mode'}</span>}
         </div>
         <button
           onClick={onOpenSettings}
-          className="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[12px] text-gray-500 hover:text-gray-300 hover:bg-[#1a2235] transition-colors"
+          className="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[12px] text-gray-500 hover:text-gray-300 hover:bg-[#1a2235] transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827]"
           title="Settings"
+          aria-label="Settings"
         >
           <Settings size={14} className="shrink-0" />
           {!collapsed && <span>Settings</span>}

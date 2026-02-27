@@ -32,8 +32,8 @@ export function FuelManagement() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">Fuel Management</h1>
-        <p className="text-sm text-gray-400 mt-1">Track fuel consumption, costs, and IFTA reporting across MX-US-CA</p>
+        <h2 className="text-lg font-semibold text-white">Fuel Management</h2>
+        <p className="text-sm text-gray-500">Track fuel consumption, costs, and IFTA reporting across MX-US-CA</p>
       </div>
 
       {/* KPIs */}
@@ -134,13 +134,13 @@ export function FuelManagement() {
           <table className="w-full text-[12px]">
             <thead>
               <tr className="border-b border-[#2a3654] text-gray-500 uppercase text-[10px]">
-                <th className="text-left py-2.5 px-4">Date</th>
-                <th className="text-left py-2.5 px-3">Station</th>
-                <th className="text-left py-2.5 px-3">Location</th>
-                <th className="text-right py-2.5 px-3">Gallons</th>
-                <th className="text-right py-2.5 px-3">Price/Gal</th>
-                <th className="text-right py-2.5 px-3">Total</th>
-                <th className="text-right py-2.5 px-3">USD</th>
+                <th scope="col" className="text-left py-2.5 px-4">Date</th>
+                <th scope="col" className="text-left py-2.5 px-3">Station</th>
+                <th scope="col" className="text-left py-2.5 px-3">Location</th>
+                <th scope="col" className="text-right py-2.5 px-3">Gallons</th>
+                <th scope="col" className="text-right py-2.5 px-3">Price/Gal</th>
+                <th scope="col" className="text-right py-2.5 px-3">Total</th>
+                <th scope="col" className="text-right py-2.5 px-3">USD</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#2a3654]">

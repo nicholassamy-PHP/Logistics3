@@ -28,8 +28,8 @@ export function DispatchBoard() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-white">Dispatch Board</h1>
-          <p className="text-sm text-gray-400 mt-1">Load matching, assignment, and dispatch operations</p>
+          <h2 className="text-lg font-semibold text-white">Dispatch Board</h2>
+          <p className="text-sm text-gray-500">Load matching, assignment, and dispatch operations</p>
         </div>
         <div className="flex gap-3 text-[12px]">
           <div className="bg-[#1a2235] border border-[#2a3654] rounded-lg px-3 py-2 flex items-center gap-3">
