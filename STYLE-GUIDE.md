@@ -8,7 +8,7 @@
 ## Table of Contents
 
 1. [Brand & Visual Identity](#1-brand--visual-identity)
-2. [Component Patterns](#2-component-patterns)
+2. [Component Patterns](#2-component-patterns) — 18 patterns documented
 3. [Responsive Behavior](#3-responsive-behavior)
 4. [Accessibility](#4-accessibility)
 5. [Interaction States Matrix](#5-interaction-states-matrix)
@@ -16,6 +16,11 @@
 7. [Data Presentation & Number Formatting](#7-data-presentation--number-formatting)
 8. [Animation & Transitions](#8-animation--transitions)
 9. [Copy & Microcopy Guidelines](#9-copy--microcopy-guidelines)
+10. [Z-Index Scale](#10-z-index-scale)
+11. [Touch Targets & Mobile Ergonomics](#11-touch-targets--mobile-ergonomics)
+12. [Scrollbar Styling](#12-scrollbar-styling)
+13. [Print & Export Considerations](#13-print--export-considerations)
+14. [Page Composition Template](#14-page-composition-template)
 
 ---
 
@@ -180,6 +185,35 @@ The dashboard follows **Tailwind's default 4px base** spacing scale:
 
 ## 2. Component Patterns
 
+### 2.0 Page Header Pattern
+
+Every dashboard page starts with a consistent header block:
+
+```tsx
+<div className="flex items-center justify-between">
+  <div>
+    <h2 className="text-lg font-semibold text-white">Page Title</h2>
+    <p className="text-sm text-gray-500">Subtitle or date context</p>
+  </div>
+  {/* Optional: action badges, buttons, or status pills */}
+  <div className="flex gap-2">
+    <span className="px-3 py-1 bg-blue-500/15 text-blue-400 text-xs rounded-full border border-blue-500/30">
+      Badge Label
+    </span>
+  </div>
+</div>
+```
+
+Variants:
+- **With icon prefix**: Add `p-2.5 rounded-xl bg-{color}-500/15 text-{color}-400`
+  icon container left of the title block (see Scenario Modeler).
+- **With action buttons**: Right-align primary/secondary buttons (see Scenario
+  Modeler "Reset" + "Export").
+- **With status pills**: Right-align colored badge pills (see Cash Flow
+  Tracker "2 Pitfalls" + "3 Financing Opportunities").
+
+---
+
 ### 2.1 Buttons
 
 #### Primary Button
@@ -322,6 +356,57 @@ Selected:   border-{color}-500/50 bg-{color}-500/10 text-{color}-400
 Unselected: border-[#2a3654] bg-[#0a0e1a] text-gray-400 hover:border-gray-500
 ```
 
+#### Dropdown / Select
+
+Not yet in the codebase. When adding:
+
+```
+appearance-none w-full px-3 py-2 pr-10 bg-[#0a0e1a] border border-[#2a3654]
+rounded-lg text-white text-sm cursor-pointer
+focus:outline-none focus:border-blue-500
+```
+
+Add a chevron icon (`ChevronDown`, 14px) positioned `absolute right-3`
+inside a relative wrapper. Dropdown menu follows the card surface pattern:
+`bg-[#1a2235] border border-[#2a3654] rounded-lg shadow-2xl`.
+
+Menu items: `px-3 py-2 text-sm text-gray-300 hover:bg-[#1f2a42] cursor-pointer`.
+Selected item: `text-blue-400 bg-blue-500/10`.
+
+#### Textarea
+
+Not yet in the codebase. When adding:
+
+```
+w-full px-3 py-2 bg-[#0a0e1a] border border-[#2a3654] rounded-lg
+text-white placeholder-gray-500 text-sm resize-y min-h-[80px]
+focus:outline-none focus:border-blue-500
+```
+
+Same treatment as text inputs, with `resize-y` and `min-h-[80px]`.
+
+#### Checkbox
+
+Not yet in the codebase. When adding:
+
+```
+w-4 h-4 rounded bg-[#0a0e1a] border border-[#2a3654]
+checked:bg-blue-600 checked:border-blue-600
+focus:ring-2 focus:ring-blue-500/30
+```
+
+Label: `text-sm text-gray-300 ml-2 cursor-pointer`.
+
+#### Radio Button
+
+Not yet in the codebase. When adding:
+
+```
+w-4 h-4 rounded-full bg-[#0a0e1a] border border-[#2a3654]
+checked:border-blue-500 checked:border-[5px]
+focus:ring-2 focus:ring-blue-500/30
+```
+
 ---
 
 ### 2.3 Cards
@@ -432,9 +517,65 @@ Not yet implemented. When adding:
 - Use secondary button style for page numbers, primary for active page.
 - Show "Showing X–Y of Z" in `text-xs text-gray-500`.
 
+#### Financial Statement Tables (P&L, Balance Sheet)
+
+A specialized table variant for formal financial reports. Key differences from
+standard tables:
+
+**Section headers** (row groups like "REVENUE", "OPERATING EXPENSES"):
+```
+bg-[#0a0e1a]/50 text-blue-400 font-semibold text-xs uppercase tracking-wider
+```
+These span the full row — content cells use `colSpan`.
+
+**Total / subtotal rows**:
+```
+bg-[#111827]/30 font-bold text-white
+```
+
+**Indented sub-items**: Apply `paddingLeft` dynamically:
+```tsx
+style={{ paddingLeft: `${20 + indent * 24}px` }}
+```
+Level 0 = 20px, Level 1 = 44px, Level 2 = 68px.
+
+**Variance coloring in financial context**: Expense lines invert the
+positive/negative logic. Revenue above budget = green. Expenses above budget
+= red. Use the `isExpenseLine` check to flip colors.
+
+**Empty cell placeholder**: Use em-dash `—` (not a hyphen) for zero or
+unavailable values.
+
+**Spacing rows**: Empty `<tr>` with `py-2` for visual grouping between
+sections.
+
+#### Sticky Columns
+
+For wide tables that scroll horizontally (e.g., 13-week cash flow):
+
+```
+th/td first column: sticky left-0 bg-[#111827]  (header)
+                     sticky left-0 bg-[#1a2235]  (body)
+```
+
+The sticky column must have an explicit background to prevent content from
+showing through underneath.
+
+#### Conditional Row Highlighting
+
+Rows with special status use subtle background tints:
+
+```
+Pitfall / danger:     bg-red-500/5
+Opportunity / good:   bg-emerald-500/5
+Selected:             ring-1 ring-blue-500/50
+```
+
+These combine with `hover:bg-[#1f2a42]` and do not replace it.
+
 #### Empty States
 
-See [Empty States](#29-empty-states).
+See [Empty States](#29-empty-states) below.
 
 ---
 
@@ -680,7 +821,167 @@ Icons: `TrendingUp` / `TrendingDown` / `Minus` at 10px (sm) or 12px (md).
 
 ---
 
-### 2.12 Charts (Recharts)
+### 2.12 Status Badges
+
+General-purpose pill badges for categorical labels (distinct from variance
+badges which show numeric deltas).
+
+**Base pattern:**
+
+```
+px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase
+border
+```
+
+**Variants by semantic meaning:**
+
+| Badge         | Text             | Background          | Border              |
+| ------------- | ---------------- | ------------------- | ------------------- |
+| Critical      | `text-red-400`   | `bg-red-500/15`     | `border-red-500/20` |
+| Warning       | `text-amber-400` | `bg-amber-500/15`   | `border-amber-500/20` |
+| Success       | `text-emerald-400`| `bg-emerald-500/15`| `border-emerald-500/20` |
+| Info / Neutral| `text-blue-400`  | `bg-blue-500/15`    | `border-blue-500/30` |
+| Muted         | `text-gray-400`  | `bg-gray-500/15`    | (no border)         |
+| Purple accent | `text-purple-400`| `bg-purple-500/15`  | `border-purple-500/30` |
+
+**Larger status pills** (used in page headers for context labels):
+
+```
+px-3 py-1 text-xs rounded-full border
+```
+
+Example: `"Neovation Ltd."` in blue, `"YTD Actuals"` in purple.
+
+**Status pills with icons** (used in Cash Flow Tracker header):
+
+```tsx
+<div className="flex items-center gap-2 px-3 py-1.5 bg-red-500/10 text-red-400 text-xs rounded-full border border-red-500/20">
+  <AlertTriangle size={12} />
+  2 Pitfalls
+</div>
+```
+
+---
+
+### 2.13 Priority & Effort Badges
+
+Used on recommendation cards to indicate urgency and implementation cost.
+
+**Priority** (from `getPriorityColor()`):
+
+| Priority    | Colors                                       |
+| ----------- | -------------------------------------------- |
+| Immediate   | `text-red-400 bg-red-500/15 border-red-500/30` |
+| Short-term  | `text-amber-400 bg-amber-500/15 border-amber-500/30` |
+| Medium-term | `text-blue-400 bg-blue-500/15 border-blue-500/30` |
+| Long-term   | `text-purple-400 bg-purple-500/15 border-purple-500/30` |
+
+**Effort** (from `getEffortBadge()`):
+
+| Effort   | Colors                                  |
+| -------- | --------------------------------------- |
+| Low      | `text-emerald-400 bg-emerald-500/15`    |
+| Medium   | `text-amber-400 bg-amber-500/15`        |
+| High     | `text-red-400 bg-red-500/15`            |
+
+---
+
+### 2.14 Progress Bars
+
+Used for margin visualizations and target comparisons.
+
+```tsx
+<div className="w-full bg-[#0a0e1a] rounded-full h-2">
+  <div
+    className="h-2 rounded-full"
+    style={{ width: `${percentage}%`, background: accentColor }}
+  />
+</div>
+```
+
+- Track: `bg-[#0a0e1a] rounded-full`
+- Fill: Inline `background` using the relevant accent color hex.
+- Heights: `h-2` (standard), `h-1.5` (compact, used in ranking lists).
+- Always include a label row above: metric name (left, `text-gray-400`) and
+  value + target (right, `text-gray-300`).
+
+---
+
+### 2.15 Detail Panels (Click-to-Reveal)
+
+Used in Cash Flow Tracker: clicking a chart data point populates a detail
+panel beside the chart.
+
+**Empty state** (no selection):
+
+```
+flex items-center justify-center h-[280px] text-gray-500 text-sm
+```
+
+Centered instructional text: "Click a week on the chart to view breakdown".
+
+**Populated state**: Standard card body with nested content blocks:
+- Stat pairs in `grid grid-cols-2 gap-3`, each in `bg-[#0a0e1a] rounded-lg p-3`.
+- Breakdown lists: label (`text-gray-400 capitalize`) + value (`text-gray-300`),
+  each row `flex justify-between text-xs py-1`.
+- Section headers: `text-xs text-{color}-400 font-semibold mb-2`.
+
+---
+
+### 2.16 Inline Chart Legends
+
+Positioned below the chart inside the card body:
+
+```tsx
+<div className="flex gap-6 mt-3 text-xs text-gray-500">
+  <span className="flex items-center gap-2">
+    <span className="w-3 h-3 rounded-full bg-red-500" />
+    Pitfall Week
+  </span>
+  ...
+</div>
+```
+
+- Color swatch: `w-3 h-3 rounded-full` (or `w-2.5 h-2.5` for tighter layouts).
+- Label: `text-xs text-gray-400` or `text-gray-500`.
+- Spacing: `gap-4` or `gap-6` between items, `mt-2` or `mt-3` below chart.
+
+---
+
+### 2.17 Confirmation Dialogs
+
+Not yet implemented. When adding for destructive actions (disconnect, delete):
+
+```tsx
+<div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm">
+  <div className="bg-[#1a2235] border border-[#2a3654] rounded-2xl w-full max-w-sm p-6 shadow-2xl">
+    <div className="p-3 rounded-xl bg-red-500/10 w-fit mb-4">
+      <AlertTriangle size={24} className="text-red-400" />
+    </div>
+    <h3 className="text-base font-semibold text-white mb-1">Disconnect data source?</h3>
+    <p className="text-sm text-gray-400 mb-6">
+      This will revert the dashboard to demo data. You can reconnect at any time.
+    </p>
+    <div className="flex gap-3 justify-end">
+      <button className="px-4 py-2 bg-[#0a0e1a] border border-[#2a3654] text-gray-300 rounded-lg text-sm hover:border-gray-500">
+        Cancel
+      </button>
+      <button className="px-4 py-2 bg-red-600 text-white rounded-lg text-sm hover:bg-red-700">
+        Disconnect
+      </button>
+    </div>
+  </div>
+</div>
+```
+
+- Narrower than standard modal: `max-w-sm` (384px).
+- Icon is tinted to match the action severity (red for destructive).
+- Destructive button is always rightmost. Cancel is secondary style.
+- Heading is a question. Body explains consequences.
+
+---
+
+### 2.18 Charts (Recharts)
 
 #### Shared Chart Config
 
@@ -1134,6 +1435,177 @@ Always pair a number with enough context to be meaningful:
 - Good: `$1.2M Revenue (YTD)`
 - Bad: `+4.2%`
 - Good: `+4.2% vs Budget`
+
+---
+
+## 10. Z-Index Scale
+
+Layering is managed with explicit z-index values to prevent conflicts:
+
+| Layer              | z-index    | Usage                                   |
+| ------------------ | ---------- | --------------------------------------- |
+| Page content       | `auto` (0) | Cards, tables, charts                   |
+| Sticky columns     | `10`       | Sticky `<th>` / `<td>` in scrollable tables |
+| Header             | `50`       | Fixed top navigation bar                |
+| Dropdown menus     | `60`       | Select menus, filter popovers           |
+| Modal overlay      | `100`      | `bg-black/60 backdrop-blur-sm`          |
+| Modal panel        | `100`      | Same stacking context as overlay        |
+| Floating toasts    | `200`      | Toast notification stack                |
+
+Rules:
+- Never use arbitrary z-index values. Use only the values above.
+- Modals at `z-[100]` sit above the header at `z-50`.
+- Toasts at `z-[200]` sit above everything including modals.
+
+---
+
+## 11. Touch Targets & Mobile Ergonomics
+
+### 11.1 Minimum Touch Target Sizes
+
+| Element                | Minimum Size | Current Implementation         |
+| ---------------------- | ------------ | ------------------------------ |
+| Buttons (primary/sec.) | 44px height  | `py-2` (32px) — **needs 40px+** |
+| Nav items              | 44x44px      | `px-2.5 py-1.5` (30px) — compensated by gap |
+| Icon buttons           | 44x44px      | `p-1.5` (30px) — **increase to `p-2.5`** on mobile |
+| Table rows (clickable) | 44px height  | `py-2.5` (40px) — acceptable  |
+| Checkbox/radio         | 44x44px      | 16x16px visible + 44px tap area via padding |
+
+### 11.2 Recommendations for Mobile
+
+- Wrap icon buttons in a `min-w-[44px] min-h-[44px]` container on touch
+  devices.
+- On mobile (`< sm`), increase nav item padding: `px-3 py-2.5`.
+- Ensure all `<button>` elements have at least 40px effective height.
+- Chart data point dots should be at least 6px radius (12px diameter) for
+  tappability — the Cash Flow Tracker already does this.
+
+---
+
+## 12. Scrollbar Styling
+
+Custom scrollbar styling is defined globally in `src/index.css`:
+
+```css
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--neo-bg-secondary);   /* #111827 */
+}
+::-webkit-scrollbar-thumb {
+  background: var(--neo-border);          /* #2a3654 */
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4a6a;
+}
+```
+
+- Thin 6px scrollbars for a minimal look.
+- Track matches the secondary background.
+- Thumb matches border color and lightens on hover.
+- **Note**: WebKit-only. Firefox users see default scrollbars. Consider adding
+  `scrollbar-width: thin; scrollbar-color: #2a3654 #111827;` for Firefox
+  support.
+
+---
+
+## 13. Print & Export Considerations
+
+Since this is a financial dashboard, users will want to print or export views.
+
+### 13.1 Print Stylesheet (Future)
+
+When implementing `@media print`:
+
+```css
+@media print {
+  /* Hide chrome */
+  header, footer, nav, button { display: none !important; }
+
+  /* Reset dark theme for paper */
+  body { background: white !important; color: #111 !important; }
+  .bg-\\[\\#1a2235\\] { background: white !important; border: 1px solid #e5e7eb !important; }
+
+  /* Ensure tables don't break across pages */
+  table { page-break-inside: avoid; }
+  tr { page-break-inside: avoid; }
+
+  /* Force black text for readability */
+  * { color: #111 !important; }
+  .text-emerald-400 { color: #059669 !important; }
+  .text-red-400 { color: #dc2626 !important; }
+}
+```
+
+### 13.2 Export Button Pattern
+
+Position in the page header, right side:
+
+```tsx
+<button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700">
+  <Download size={14} /> Export
+</button>
+```
+
+Export should produce a PDF or CSV depending on context. Financial tables
+export as CSV; full page views export as PDF.
+
+---
+
+## 14. Page Composition Template
+
+When building a new dashboard page, follow this structure:
+
+```tsx
+export function NewDashboardPage() {
+  return (
+    <div className="space-y-6">
+      {/* 1. Page Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-lg font-semibold text-white">Page Title</h2>
+          <p className="text-sm text-gray-500">Context or date range</p>
+        </div>
+        <div className="flex gap-2">{/* Actions / badges */}</div>
+      </div>
+
+      {/* 2. KPI Summary Row */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {/* KPI cards — 3-5 cards max */}
+      </div>
+
+      {/* 3. Primary Visualizations */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card title="..." subtitle="...">
+          {/* Chart or primary content */}
+        </Card>
+        <Card title="..." subtitle="...">
+          {/* Chart or primary content */}
+        </Card>
+      </div>
+
+      {/* 4. Detail Table (optional) */}
+      <Card title="..." subtitle="..." noPadding>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">{/* ... */}</table>
+        </div>
+      </Card>
+
+      {/* 5. Secondary Insights (optional) */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Smaller insight cards */}
+      </div>
+    </div>
+  );
+}
+```
+
+**Flow**: Summary (top) → Visualization (middle) → Detail (bottom).
+This follows the information scent pattern: headline numbers catch the eye,
+charts explain the story, tables provide the evidence.
 
 ---
 
