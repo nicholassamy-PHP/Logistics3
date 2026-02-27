@@ -163,14 +163,6 @@ export interface GoogleSheetsConfig {
   };
 }
 
-export type DashboardTab =
-  | 'executive'
-  | 'revenue'
-  | 'expenses'
-  | 'cost-of-sales'
-  | 'pl'
-  | 'balance-sheet'
-  | 'cash-flow'
-  | 'scenario'
-  | 'risks'
-  | 'recommendations';
+import type { LogisticsTab } from './logistics';
+
+export type DashboardTab = LogisticsTab;

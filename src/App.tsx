@@ -1,5 +1,35 @@
 import { useState } from 'react';
-import { DashboardLayout } from './components/layout/DashboardLayout';
+import { Sidebar } from './components/layout/Sidebar';
+import { SheetsConfigModal } from './components/shared/SheetsConfigModal';
+import type { LogisticsTab } from './types/logistics';
+import { sheetsService } from './services/googleSheets';
+
+// Logistics Pages
+import { LogisticsDashboard } from './pages/logistics/LogisticsDashboard';
+import { FleetTracking } from './pages/logistics/FleetTracking';
+import { TripManagement } from './pages/logistics/TripManagement';
+import { DriverManagement } from './pages/logistics/DriverManagement';
+import { FuelManagement } from './pages/logistics/FuelManagement';
+import { DispatchBoard } from './pages/logistics/DispatchBoard';
+import { Compliance } from './pages/logistics/Compliance';
+import { Maintenance } from './pages/logistics/Maintenance';
+import { RateManagement } from './pages/logistics/RateManagement';
+
+// CRM Pages
+import { ClientDirectory } from './pages/crm/ClientDirectory';
+import { SalesPipeline } from './pages/crm/SalesPipeline';
+import { BowTieOpportunities } from './pages/crm/BowTieOpportunities';
+
+// Service Pages
+import { ServiceLines } from './pages/services/ServiceLines';
+
+// Finance Pages
+import { SalesRegister } from './pages/finance/SalesRegister';
+import { ExpenseTracker } from './pages/finance/ExpenseTracker';
+import { FixedCosts } from './pages/finance/FixedCosts';
+import { FinancePL } from './pages/finance/FinancePL';
+
+// Analytics Pages (existing)
 import { ExecutiveSummary } from './pages/ExecutiveSummary';
 import { RevenueAnalysis } from './pages/RevenueAnalysis';
 import { ExpenseAnalysis } from './pages/ExpenseAnalysis';
@@ -10,16 +40,45 @@ import { CashFlowTracker } from './pages/CashFlowTracker';
 import { ScenarioModeler } from './pages/ScenarioModeler';
 import { RisksAndFlags } from './pages/RisksAndFlags';
 import { Recommendations } from './pages/Recommendations';
-import { sheetsService } from './services/googleSheets';
-import type { DashboardTab } from './types/financial';
+
+// AI Assistant
+import { AIAssistant } from './pages/ai/AIAssistant';
 
 function App() {
-  const [activeTab, setActiveTab] = useState<DashboardTab>('executive');
+  const [activeTab, setActiveTab] = useState<LogisticsTab>('logistics-dashboard');
+  const [showConfig, setShowConfig] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const isConnected = sheetsService.isConfigured();
 
   const renderTab = () => {
     switch (activeTab) {
-      case 'executive': return <ExecutiveSummary onNavigate={setActiveTab} />;
+      // Logistics
+      case 'logistics-dashboard': return <LogisticsDashboard />;
+      case 'fleet': return <FleetTracking />;
+      case 'trips': return <TripManagement />;
+      case 'drivers': return <DriverManagement />;
+      case 'fuel': return <FuelManagement />;
+      case 'dispatch': return <DispatchBoard />;
+      case 'compliance': return <Compliance />;
+      case 'maintenance': return <Maintenance />;
+      case 'rates': return <RateManagement />;
+
+      // CRM
+      case 'crm-clients': return <ClientDirectory />;
+      case 'crm-pipeline': return <SalesPipeline />;
+      case 'crm-bowtie': return <BowTieOpportunities />;
+
+      // Services
+      case 'services': return <ServiceLines />;
+
+      // Finance
+      case 'finance-sales': return <SalesRegister />;
+      case 'finance-expenses': return <ExpenseTracker />;
+      case 'finance-fixed-costs': return <FixedCosts />;
+      case 'finance-pl': return <FinancePL />;
+
+      // Analytics (existing)
+      case 'executive': return <ExecutiveSummary />;
       case 'revenue': return <RevenueAnalysis />;
       case 'expenses': return <ExpenseAnalysis />;
       case 'cost-of-sales': return <CostOfSales />;
@@ -29,18 +88,43 @@ function App() {
       case 'scenario': return <ScenarioModeler />;
       case 'risks': return <RisksAndFlags />;
       case 'recommendations': return <Recommendations />;
-      default: return <ExecutiveSummary />;
+
+      // AI
+      case 'ai-assistant': return <AIAssistant />;
+
+      default: return <LogisticsDashboard />;
     }
   };
 
   return (
-    <DashboardLayout
-      activeTab={activeTab}
-      onTabChange={setActiveTab}
-      isConnected={isConnected}
-    >
-      {renderTab()}
-    </DashboardLayout>
+    <div className="min-h-screen bg-[#0a0e1a]">
+      <Sidebar
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        isConnected={isConnected}
+        onOpenSettings={() => setShowConfig(true)}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
+      />
+
+      <main
+        className="transition-all duration-300"
+        style={{ marginLeft: sidebarCollapsed ? '64px' : '224px' }}
+      >
+        <div className="max-w-[1920px] w-full mx-auto px-6 py-6">
+          {renderTab()}
+        </div>
+
+        <footer className="border-t border-[#2a3654] bg-[#111827]/50 py-3">
+          <div className="max-w-[1920px] mx-auto px-6 flex items-center justify-between text-xs text-gray-500">
+            <span>Neovation Logistics & Finance Platform v2.0</span>
+            <span>MX-US-CA Corridor | {new Date().toLocaleString()}</span>
+          </div>
+        </footer>
+      </main>
+
+      {showConfig && <SheetsConfigModal onClose={() => setShowConfig(false)} />}
+    </div>
   );
 }
 
