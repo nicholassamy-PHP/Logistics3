@@ -4,7 +4,8 @@ import {
   LayoutDashboard, Truck, Route, Users, Fuel, Package, Shield, Wrench,
   DollarSign, UserCircle, GitBranch, Layers, Bot, TrendingUp, Receipt,
   ShoppingCart, FileText, Scale, Banknote, SlidersHorizontal, AlertTriangle,
-  Lightbulb, ChevronDown, ChevronRight, MapPin, Settings, Database,
+  Lightbulb, ChevronDown, ChevronRight, MapPin, Settings, Database, Bell,
+  ClipboardList, Wallet,
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -36,6 +37,7 @@ const navSections: NavSection[] = [
       { id: 'compliance', label: 'Compliance', icon: <Shield size={15} /> },
       { id: 'maintenance', label: 'Maintenance', icon: <Wrench size={15} /> },
       { id: 'rates', label: 'Rate Management', icon: <DollarSign size={15} /> },
+      { id: 'payroll', label: 'Payroll', icon: <Wallet size={15} /> },
     ],
   },
   {
@@ -59,6 +61,7 @@ const navSections: NavSection[] = [
       { id: 'finance-expenses', label: 'Expense Tracker', icon: <Receipt size={15} /> },
       { id: 'finance-fixed-costs', label: 'Fixed Costs', icon: <ShoppingCart size={15} /> },
       { id: 'finance-pl', label: 'P&L Overview', icon: <FileText size={15} /> },
+      { id: 'finance-invoicing', label: 'Invoicing', icon: <Receipt size={15} /> },
     ],
   },
   {
@@ -72,12 +75,14 @@ const navSections: NavSection[] = [
       { id: 'scenario', label: 'Scenarios', icon: <SlidersHorizontal size={15} /> },
       { id: 'risks', label: 'Risks & Flags', icon: <AlertTriangle size={15} /> },
       { id: 'recommendations', label: 'Actions', icon: <Lightbulb size={15} /> },
+      { id: 'reporting', label: 'Reporting Hub', icon: <ClipboardList size={15} /> },
     ],
   },
   {
     id: 'ai', label: 'AI Assistant', icon: <Bot size={16} />,
     items: [
       { id: 'ai-assistant', label: 'Chat Assistant', icon: <Bot size={15} /> },
+      { id: 'notifications', label: 'Notifications', icon: <Bell size={15} /> },
     ],
   },
 ];

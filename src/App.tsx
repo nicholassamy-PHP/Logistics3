@@ -28,6 +28,14 @@ import { SalesRegister } from './pages/finance/SalesRegister';
 import { ExpenseTracker } from './pages/finance/ExpenseTracker';
 import { FixedCosts } from './pages/finance/FixedCosts';
 import { FinancePL } from './pages/finance/FinancePL';
+import { Invoicing } from './pages/finance/Invoicing';
+
+// Logistics - Additional
+import { Payroll } from './pages/logistics/Payroll';
+
+// System Pages
+import { NotificationsCenter } from './pages/NotificationsCenter';
+import { ReportingHub } from './pages/ReportingHub';
 
 // Analytics Pages (existing)
 import { ExecutiveSummary } from './pages/ExecutiveSummary';
@@ -62,6 +70,7 @@ function App() {
       case 'compliance': return <Compliance />;
       case 'maintenance': return <Maintenance />;
       case 'rates': return <RateManagement />;
+      case 'payroll': return <Payroll />;
 
       // CRM
       case 'crm-clients': return <ClientDirectory />;
@@ -76,6 +85,7 @@ function App() {
       case 'finance-expenses': return <ExpenseTracker />;
       case 'finance-fixed-costs': return <FixedCosts />;
       case 'finance-pl': return <FinancePL />;
+      case 'finance-invoicing': return <Invoicing />;
 
       // Analytics (existing)
       case 'executive': return <ExecutiveSummary />;
@@ -88,9 +98,11 @@ function App() {
       case 'scenario': return <ScenarioModeler />;
       case 'risks': return <RisksAndFlags />;
       case 'recommendations': return <Recommendations />;
+      case 'reporting': return <ReportingHub />;
 
-      // AI
+      // AI & System
       case 'ai-assistant': return <AIAssistant />;
+      case 'notifications': return <NotificationsCenter />;
 
       default: return <LogisticsDashboard />;
     }
