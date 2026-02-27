@@ -2,11 +2,16 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
   PieChart, Pie, Cell, ResponsiveContainer, Line, Area, AreaChart,
 } from 'recharts';
+import {
+  TrendingUp, Receipt, ShoppingCart, FileText, Scale,
+  Banknote, SlidersHorizontal, AlertTriangle, Lightbulb, ArrowRight,
+} from 'lucide-react';
 import { Card } from '../components/shared/Card';
 import { KPICard } from '../components/shared/KPICard';
 import { VarianceBadge } from '../components/shared/VarianceBadge';
-import { kpiMetrics, revenueStreams, expenseCategories, costOfSalesItems } from '../data/neovationData';
+import { kpiMetrics, revenueStreams, expenseCategories, costOfSalesItems, riskFlags } from '../data/neovationData';
 import { formatCurrency } from '../utils/formatters';
+import type { DashboardTab } from '../types/financial';
 
 const totalRevenue = revenueStreams.reduce((s, r) => s + r.actual, 0);
 const totalBudget = revenueStreams.reduce((s, r) => s + r.budget, 0);
@@ -36,9 +41,91 @@ const waterfallData = [
   { name: 'Net Income', value: netIncome, fill: netIncome > 0 ? '#10b981' : '#ef4444' },
 ];
 
-export function ExecutiveSummary() {
+interface ExecutiveSummaryProps {
+  onNavigate?: (tab: DashboardTab) => void;
+}
+
+const specLinks: { tab: DashboardTab; label: string; description: string; icon: React.ReactNode; accent: string }[] = [
+  { tab: 'revenue', label: 'Revenue Analysis', description: 'Stream breakdown, variance & trends', icon: <TrendingUp size={16} />, accent: '#3b82f6' },
+  { tab: 'expenses', label: 'Expense Analysis', description: 'OpEx categories & budget tracking', icon: <Receipt size={16} />, accent: '#ef4444' },
+  { tab: 'cost-of-sales', label: 'Cost of Sales', description: 'COGS composition & margins', icon: <ShoppingCart size={16} />, accent: '#f59e0b' },
+  { tab: 'pl', label: 'P&L Statement', description: 'Full income statement detail', icon: <FileText size={16} />, accent: '#10b981' },
+  { tab: 'balance-sheet', label: 'Balance Sheet', description: 'Assets, liabilities & equity', icon: <Scale size={16} />, accent: '#8b5cf6' },
+  { tab: 'cash-flow', label: 'Cash Flow', description: '13-week rolling projection', icon: <Banknote size={16} />, accent: '#06b6d4' },
+  { tab: 'scenario', label: 'Scenario Modeler', description: 'What-if analysis & forecasting', icon: <SlidersHorizontal size={16} />, accent: '#ec4899' },
+  { tab: 'risks', label: 'Risks & Flags', description: 'Risk alerts & mitigation', icon: <AlertTriangle size={16} />, accent: '#f97316' },
+  { tab: 'recommendations', label: 'Action Items', description: 'Strategic recommendations', icon: <Lightbulb size={16} />, accent: '#eab308' },
+];
+
+export function ExecutiveSummary({ onNavigate }: ExecutiveSummaryProps) {
+  const criticalRisks = riskFlags.filter(r => r.severity === 'critical' || r.severity === 'high').length;
+  const revenueVsBudgetPct = ((totalRevenue - totalBudget) / totalBudget * 100).toFixed(1);
+  const grossMarginPct = ((grossProfit / totalRevenue) * 100).toFixed(1);
+
   return (
     <div className="space-y-6">
+      {/* Executive Summary Banner */}
+      <div className="relative overflow-hidden rounded-xl border border-[#2a3654] bg-gradient-to-br from-[#111827] via-[#1a2235] to-[#111827]">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-transparent to-purple-500/5" />
+        <div className="relative p-6">
+          <div className="flex items-start justify-between mb-4">
+            <div>
+              <h1 className="text-xl font-bold text-white mb-1">Executive Summary</h1>
+              <p className="text-sm text-gray-400">Neovation FP&A — Year-to-Date Financial Overview</p>
+            </div>
+            <div className="text-right text-xs text-gray-500">
+              <div>Reporting Period: YTD 2026</div>
+              <div className="mt-0.5">Last Updated: {new Date().toLocaleDateString()}</div>
+            </div>
+          </div>
+
+          {/* Key Highlights */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+            <div className="bg-[#0a0e1a]/60 rounded-lg p-3 border border-[#2a3654]/50">
+              <div className="text-xs text-gray-500 mb-1">Revenue vs Budget</div>
+              <div className="text-lg font-bold text-emerald-400">+{revenueVsBudgetPct}%</div>
+              <div className="text-xs text-gray-400 mt-0.5">{formatCurrency(totalRevenue)} actual vs {formatCurrency(totalBudget)} budget</div>
+            </div>
+            <div className="bg-[#0a0e1a]/60 rounded-lg p-3 border border-[#2a3654]/50">
+              <div className="text-xs text-gray-500 mb-1">Gross Margin</div>
+              <div className="text-lg font-bold text-blue-400">{grossMarginPct}%</div>
+              <div className="text-xs text-gray-400 mt-0.5">{formatCurrency(grossProfit)} gross profit on {formatCurrency(totalRevenue)} revenue</div>
+            </div>
+            <div className="bg-[#0a0e1a]/60 rounded-lg p-3 border border-[#2a3654]/50">
+              <div className="text-xs text-gray-500 mb-1">Active Risk Flags</div>
+              <div className={`text-lg font-bold ${criticalRisks > 0 ? 'text-red-400' : 'text-emerald-400'}`}>{criticalRisks} Critical/High</div>
+              <div className="text-xs text-gray-400 mt-0.5">{riskFlags.length} total risks identified</div>
+            </div>
+          </div>
+
+          {/* Specification Links */}
+          <div>
+            <div className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">Detailed Specifications</div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              {specLinks.map((link) => (
+                <button
+                  key={link.tab}
+                  onClick={() => onNavigate?.(link.tab)}
+                  className="group flex items-center gap-3 px-3 py-2.5 rounded-lg bg-[#0a0e1a]/40 border border-[#2a3654]/40 hover:border-[#3a4a6a] hover:bg-[#0a0e1a]/70 transition-all text-left"
+                >
+                  <div
+                    className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors"
+                    style={{ background: `${link.accent}15`, color: link.accent }}
+                  >
+                    {link.icon}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-sm font-medium text-gray-200 group-hover:text-white transition-colors">{link.label}</div>
+                    <div className="text-xs text-gray-500 truncate">{link.description}</div>
+                  </div>
+                  <ArrowRight size={14} className="text-gray-600 group-hover:text-gray-400 shrink-0 transition-colors" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         {kpiMetrics.map((metric) => (
