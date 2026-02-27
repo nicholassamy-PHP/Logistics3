@@ -48,7 +48,6 @@ interface ExecutiveSummaryProps {
 
 // Derived data for executive summary
 const totalExpenseBudget = expenseCategories.reduce((s, e) => s + e.budget, 0);
-const totalCOGSBudget = costOfSalesItems.reduce((s, c) => s + c.budget, 0);
 const ebitda = grossProfit - totalExpenses + 68000; // add back D&A
 const cashPosition = cashFlowWeeks[cashFlowWeeks.length - 1].closingBalance;
 const minCashBalance = Math.min(...cashFlowWeeks.map(w => w.closingBalance));
@@ -171,11 +170,11 @@ export function ExecutiveSummary({ onNavigate }: ExecutiveSummaryProps) {
   const ebitdaMarginPct = ((ebitda / totalRevenue) * 100).toFixed(1);
 
   const healthAreas = [
-    { key: 'revenue', label: 'Revenue', ...getHealthStatus('revenue') },
-    { key: 'expenses', label: 'Expenses', ...getHealthStatus('expenses') },
-    { key: 'profitability', label: 'Profitability', ...getHealthStatus('profitability') },
-    { key: 'cash', label: 'Cash Flow', ...getHealthStatus('cash') },
-    { key: 'balance', label: 'Balance Sheet', ...getHealthStatus('balance') },
+    { key: 'revenue', name: 'Revenue', ...getHealthStatus('revenue') },
+    { key: 'expenses', name: 'Expenses', ...getHealthStatus('expenses') },
+    { key: 'profitability', name: 'Profitability', ...getHealthStatus('profitability') },
+    { key: 'cash', name: 'Cash Flow', ...getHealthStatus('cash') },
+    { key: 'balance', name: 'Balance Sheet', ...getHealthStatus('balance') },
   ];
 
   return (
@@ -259,8 +258,8 @@ export function ExecutiveSummary({ onNavigate }: ExecutiveSummaryProps) {
                 >
                   {statusIcon(area.status)}
                   <div className="min-w-0">
-                    <div className="text-xs font-medium text-gray-200">{area.label}</div>
-                    <div className="text-[11px] text-gray-500 truncate">{area.status === 'good' ? 'On track' : area.status === 'caution' ? 'Monitor' : 'Action needed'}</div>
+                    <div className="text-xs font-medium text-gray-200">{area.name}</div>
+                    <div className="text-[11px] text-gray-500 truncate">{area.label}</div>
                   </div>
                 </div>
               ))}
