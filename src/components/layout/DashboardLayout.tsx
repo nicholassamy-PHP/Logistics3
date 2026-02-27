@@ -40,10 +40,10 @@ export function DashboardLayout({ activeTab, onTabChange, isConnected, children 
   const [showConfig, setShowConfig] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#0a0e1a] flex flex-col">
-      {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-50 bg-[#111827] border-b border-[#2a3654] shrink-0">
-        <div className="flex items-center h-12 px-4 gap-4">
+    <div className="min-h-screen bg-[#0a0e1a]">
+      {/* Top Navigation Bar — fixed at top */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#111827] border-b border-[#2a3654]" style={{ height: '48px' }}>
+        <div className="flex items-center h-full px-4 gap-4">
           {/* Logo */}
           <div className="flex items-center gap-2.5 shrink-0 pr-4 border-r border-[#2a3654]">
             <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
@@ -93,8 +93,8 @@ export function DashboardLayout({ activeTab, onTabChange, isConnected, children 
         </div>
       </header>
 
-      {/* Main Content — full width */}
-      <main className="flex-1 max-w-[1920px] w-full mx-auto px-6 py-6">
+      {/* Main Content — full width, pushed below the fixed header */}
+      <main className="max-w-[1920px] w-full mx-auto px-6 py-6" style={{ paddingTop: 'calc(48px + 1.5rem)' }}>
         {children}
       </main>
 
