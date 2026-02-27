@@ -102,8 +102,8 @@ export function Payroll() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-white">Payroll & Settlements</h1>
-          <p className="text-sm text-gray-400 mt-1">Driver compensation, trip settlements, and pay period management</p>
+          <h2 className="text-lg font-semibold text-white">Payroll & Settlements</h2>
+          <p className="text-sm text-gray-500">Driver compensation, trip settlements, and pay period management</p>
         </div>
         <div className="flex items-center gap-2">
           {(['current', 'previous', 'two-ago'] as PayPeriod[]).map(period => (

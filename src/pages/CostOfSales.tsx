@@ -30,6 +30,14 @@ const radarData = costOfSalesItems.map(item => ({
 export function CostOfSales() {
   return (
     <div className="space-y-6">
+      {/* Page Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-lg font-semibold text-white">Cost of Sales</h2>
+          <p className="text-sm text-gray-500">COGS composition & margins</p>
+        </div>
+      </div>
+
       {/* Summary */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <div className="bg-[#1a2235] border border-[#2a3654] rounded-xl p-5">
@@ -175,13 +183,13 @@ export function CostOfSales() {
           <table className="w-full text-sm">
             <thead>
               <tr className="text-xs text-gray-500 border-b border-[#2a3654]">
-                <th className="text-left pb-3 font-medium">Cost Item</th>
-                <th className="text-right pb-3 font-medium">YTD Actual</th>
-                <th className="text-right pb-3 font-medium">% of Revenue</th>
-                <th className="text-right pb-3 font-medium">YTD Budget</th>
-                <th className="text-right pb-3 font-medium">Budget %</th>
-                <th className="text-right pb-3 font-medium">$ Variance</th>
-                <th className="text-right pb-3 font-medium">% Variance</th>
+                <th scope="col" className="text-left pb-3 font-medium">Cost Item</th>
+                <th scope="col" className="text-right pb-3 font-medium">YTD Actual</th>
+                <th scope="col" className="text-right pb-3 font-medium">% of Revenue</th>
+                <th scope="col" className="text-right pb-3 font-medium">YTD Budget</th>
+                <th scope="col" className="text-right pb-3 font-medium">Budget %</th>
+                <th scope="col" className="text-right pb-3 font-medium">$ Variance</th>
+                <th scope="col" className="text-right pb-3 font-medium">% Variance</th>
               </tr>
             </thead>
             <tbody>
@@ -189,7 +197,7 @@ export function CostOfSales() {
                 const variance = item.amount - item.budget;
                 const variancePct = (variance / item.budget) * 100;
                 return (
-                  <tr key={item.name} className="border-b border-[#2a3654]/50 hover:bg-[#1f2a42]">
+                  <tr key={item.name} className="border-b border-[#2a3654]/30 hover:bg-[#1f2a42]">
                     <td className="py-3">
                       <div className="flex items-center gap-2">
                         <div className="w-3 h-3 rounded-full" style={{ background: item.color }} />

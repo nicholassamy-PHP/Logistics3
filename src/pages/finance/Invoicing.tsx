@@ -114,8 +114,8 @@ export function Invoicing() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-white">Invoicing & Billing</h1>
-          <p className="text-sm text-gray-400 mt-1">Track invoices, payments, and accounts receivable</p>
+          <h2 className="text-lg font-semibold text-white">Invoicing & Billing</h2>
+          <p className="text-sm text-gray-500">Track invoices, payments, and accounts receivable</p>
         </div>
         <button className="flex items-center gap-2 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-[12px] font-medium transition-colors">
           <FileText size={14} /> New Invoice
@@ -248,17 +248,17 @@ export function Invoicing() {
           <table className="w-full text-[12px]">
             <thead>
               <tr className="border-b border-[#2a3654] text-gray-500 uppercase text-[10px]">
-                <th className="text-left py-2.5 px-4">Invoice #</th>
-                <th className="text-left py-2.5 px-3">Client</th>
-                <th className="text-left py-2.5 px-3">Trip / Route</th>
-                <th className="text-left py-2.5 px-3">Service</th>
-                <th className="text-left py-2.5 px-3">Issued</th>
-                <th className="text-left py-2.5 px-3">Due</th>
-                <th className="text-right py-2.5 px-3">Amount</th>
-                <th className="text-right py-2.5 px-3">Paid</th>
-                <th className="text-right py-2.5 px-3">Balance</th>
-                <th className="text-center py-2.5 px-3">Status</th>
-                <th className="text-center py-2.5 px-3">Actions</th>
+                <th scope="col" className="text-left py-2.5 px-4">Invoice #</th>
+                <th scope="col" className="text-left py-2.5 px-3">Client</th>
+                <th scope="col" className="text-left py-2.5 px-3">Trip / Route</th>
+                <th scope="col" className="text-left py-2.5 px-3">Service</th>
+                <th scope="col" className="text-left py-2.5 px-3">Issued</th>
+                <th scope="col" className="text-left py-2.5 px-3">Due</th>
+                <th scope="col" className="text-right py-2.5 px-3">Amount</th>
+                <th scope="col" className="text-right py-2.5 px-3">Paid</th>
+                <th scope="col" className="text-right py-2.5 px-3">Balance</th>
+                <th scope="col" className="text-center py-2.5 px-3">Status</th>
+                <th scope="col" className="text-center py-2.5 px-3">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#2a3654]">

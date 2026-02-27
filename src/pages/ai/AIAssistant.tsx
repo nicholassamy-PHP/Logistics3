@@ -187,8 +187,8 @@ How can I help you today?`,
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">AI Logistics Assistant</h1>
-        <p className="text-sm text-gray-400 mt-1">Ask questions about your fleet, trips, revenue, compliance, and operations</p>
+        <h2 className="text-lg font-semibold text-white">AI Logistics Assistant</h2>
+        <p className="text-sm text-gray-500">Ask questions about your fleet, trips, revenue, compliance, and operations</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">

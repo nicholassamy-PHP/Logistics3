@@ -64,6 +64,14 @@ export function ExpenseAnalysis() {
 
   return (
     <div className="space-y-6">
+      {/* Page Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-lg font-semibold text-white">Expense Analysis</h2>
+          <p className="text-sm text-gray-500">OpEx categories & budget tracking</p>
+        </div>
+      </div>
+
       {/* Summary */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="bg-[#1a2235] border border-[#2a3654] rounded-xl p-5">
@@ -210,18 +218,18 @@ export function ExpenseAnalysis() {
           <table className="w-full text-sm">
             <thead>
               <tr className="text-xs text-gray-500 border-b border-[#2a3654]">
-                <th className="text-left pb-3 font-medium">Category</th>
-                <th className="text-right pb-3 font-medium">YTD Actual</th>
-                <th className="text-right pb-3 font-medium">YTD Budget</th>
-                <th className="text-right pb-3 font-medium">$ Variance</th>
-                <th className="text-right pb-3 font-medium">% Variance</th>
-                <th className="text-right pb-3 font-medium">% of Total</th>
-                <th className="text-center pb-3 font-medium">Status</th>
+                <th scope="col" className="text-left pb-3 font-medium">Category</th>
+                <th scope="col" className="text-right pb-3 font-medium">YTD Actual</th>
+                <th scope="col" className="text-right pb-3 font-medium">YTD Budget</th>
+                <th scope="col" className="text-right pb-3 font-medium">$ Variance</th>
+                <th scope="col" className="text-right pb-3 font-medium">% Variance</th>
+                <th scope="col" className="text-right pb-3 font-medium">% of Total</th>
+                <th scope="col" className="text-center pb-3 font-medium">Status</th>
               </tr>
             </thead>
             <tbody>
               {expenseCategories.map((cat) => (
-                <tr key={cat.name} className="border-b border-[#2a3654]/50 hover:bg-[#1f2a42]">
+                <tr key={cat.name} className="border-b border-[#2a3654]/30 hover:bg-[#1f2a42]">
                   <td className="py-3">
                     <div className="flex items-center gap-2">
                       <div className="w-3 h-3 rounded-full" style={{ background: cat.color }} />

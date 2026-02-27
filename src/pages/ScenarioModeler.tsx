@@ -199,11 +199,11 @@ export function ScenarioModeler() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-xs text-gray-500 border-b border-[#2a3654]">
-                    <th className="text-left pb-3 font-medium">Metric</th>
-                    <th className="text-right pb-3 font-medium">Baseline</th>
-                    <th className="text-right pb-3 font-medium">Scenario</th>
-                    <th className="text-right pb-3 font-medium">$ Impact</th>
-                    <th className="text-right pb-3 font-medium">% Change</th>
+                    <th scope="col" className="text-left pb-3 font-medium">Metric</th>
+                    <th scope="col" className="text-right pb-3 font-medium">Baseline</th>
+                    <th scope="col" className="text-right pb-3 font-medium">Scenario</th>
+                    <th scope="col" className="text-right pb-3 font-medium">$ Impact</th>
+                    <th scope="col" className="text-right pb-3 font-medium">% Change</th>
                   </tr>
                 </thead>
                 <tbody>

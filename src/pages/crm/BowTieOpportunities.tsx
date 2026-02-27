@@ -41,8 +41,8 @@ export function BowTieOpportunities() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">Bow-Tie Opportunities</h1>
-        <p className="text-sm text-gray-400 mt-1">Client lifecycle, expansion revenue, and service upsell opportunities</p>
+        <h2 className="text-lg font-semibold text-white">Bow-Tie Opportunities</h2>
+        <p className="text-sm text-gray-500">Client lifecycle, expansion revenue, and service upsell opportunities</p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">

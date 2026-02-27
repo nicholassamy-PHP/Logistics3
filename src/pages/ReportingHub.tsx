@@ -170,8 +170,8 @@ export function ReportingHub() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-white">Reporting Hub</h1>
-          <p className="text-sm text-gray-400 mt-1">Pre-built reports, operational analytics, and data exports</p>
+          <h2 className="text-lg font-semibold text-white">Reporting Hub</h2>
+          <p className="text-sm text-gray-500">Pre-built reports, operational analytics, and data exports</p>
         </div>
         <div className="flex items-center gap-2">
           <button className="flex items-center gap-2 px-4 py-2 bg-[#1a2235] border border-[#2a3654] text-gray-300 rounded-lg text-[12px] font-medium hover:bg-[#1f2a42] transition-colors">

@@ -18,8 +18,8 @@ export function RateManagement() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">Rate Management</h1>
-        <p className="text-sm text-gray-400 mt-1">Lane rates, fuel surcharges, and corridor pricing</p>
+        <h2 className="text-lg font-semibold text-white">Rate Management</h2>
+        <p className="text-sm text-gray-500">Lane rates, fuel surcharges, and corridor pricing</p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -54,15 +54,15 @@ export function RateManagement() {
           <table className="w-full text-[12px]">
             <thead>
               <tr className="border-b border-[#2a3654] text-gray-500 uppercase text-[10px]">
-                <th className="text-left py-2.5 px-4">Origin</th>
-                <th className="text-left py-2.5 px-3">Destination</th>
-                <th className="text-center py-2.5 px-3">Service</th>
-                <th className="text-right py-2.5 px-3">Distance</th>
-                <th className="text-right py-2.5 px-3">Rate</th>
-                <th className="text-right py-2.5 px-3">Fuel SC</th>
-                <th className="text-right py-2.5 px-3">All-In Est.</th>
-                <th className="text-center py-2.5 px-3">Transit</th>
-                <th className="text-left py-2.5 px-3">Valid Until</th>
+                <th scope="col" className="text-left py-2.5 px-4">Origin</th>
+                <th scope="col" className="text-left py-2.5 px-3">Destination</th>
+                <th scope="col" className="text-center py-2.5 px-3">Service</th>
+                <th scope="col" className="text-right py-2.5 px-3">Distance</th>
+                <th scope="col" className="text-right py-2.5 px-3">Rate</th>
+                <th scope="col" className="text-right py-2.5 px-3">Fuel SC</th>
+                <th scope="col" className="text-right py-2.5 px-3">All-In Est.</th>
+                <th scope="col" className="text-center py-2.5 px-3">Transit</th>
+                <th scope="col" className="text-left py-2.5 px-3">Valid Until</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#2a3654]">

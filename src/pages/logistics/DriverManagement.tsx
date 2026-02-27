@@ -37,8 +37,8 @@ export function DriverManagement() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">Driver Management & HOS</h1>
-        <p className="text-sm text-gray-400 mt-1">Hours of Service compliance, certifications, and driver profiles</p>
+        <h2 className="text-lg font-semibold text-white">Driver Management & HOS</h2>
+        <p className="text-sm text-gray-500">Hours of Service compliance, certifications, and driver profiles</p>
       </div>
 
       {/* Summary */}
@@ -68,13 +68,13 @@ export function DriverManagement() {
               <table className="w-full text-[12px]">
                 <thead>
                   <tr className="border-b border-[#2a3654] text-gray-500 uppercase text-[10px]">
-                    <th className="text-left py-2.5 px-4">Driver</th>
-                    <th className="text-left py-2.5 px-3">Status</th>
-                    <th className="text-left py-2.5 px-3">Truck</th>
-                    <th className="text-center py-2.5 px-3">HOS Drive</th>
-                    <th className="text-center py-2.5 px-3">HOS Duty</th>
-                    <th className="text-center py-2.5 px-3">Safety</th>
-                    <th className="text-center py-2.5 px-3">Certs</th>
+                    <th scope="col" className="text-left py-2.5 px-4">Driver</th>
+                    <th scope="col" className="text-left py-2.5 px-3">Status</th>
+                    <th scope="col" className="text-left py-2.5 px-3">Truck</th>
+                    <th scope="col" className="text-center py-2.5 px-3">HOS Drive</th>
+                    <th scope="col" className="text-center py-2.5 px-3">HOS Duty</th>
+                    <th scope="col" className="text-center py-2.5 px-3">Safety</th>
+                    <th scope="col" className="text-center py-2.5 px-3">Certs</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#2a3654]">

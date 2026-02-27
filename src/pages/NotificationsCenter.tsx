@@ -235,8 +235,8 @@ export function NotificationsCenter() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-white">Notifications Center</h1>
-          <p className="text-sm text-gray-400 mt-1">System-wide alerts, compliance warnings, and operational updates</p>
+          <h2 className="text-lg font-semibold text-white">Notifications Center</h2>
+          <p className="text-sm text-gray-500">System-wide alerts, compliance warnings, and operational updates</p>
         </div>
         {unreadCount > 0 && (
           <button onClick={markAllAsRead} className="px-4 py-2 bg-[#1a2235] border border-[#2a3654] text-gray-300 rounded-lg text-[12px] font-medium hover:bg-[#1f2a42] transition-colors">

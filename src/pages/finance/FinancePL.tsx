@@ -61,8 +61,8 @@ export function FinancePL() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">P&L Overview</h1>
-        <p className="text-sm text-gray-400 mt-1">Monthly profit and loss statement for logistics operations</p>
+        <h2 className="text-lg font-semibold text-white">P&L Overview</h2>
+        <p className="text-sm text-gray-500">Monthly profit and loss statement for logistics operations</p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -99,10 +99,10 @@ export function FinancePL() {
               <table className="w-full text-[12px]">
                 <thead>
                   <tr className="border-b border-[#2a3654] text-gray-500 uppercase text-[10px]">
-                    <th className="text-left py-2.5 px-4">Line Item</th>
-                    <th className="text-right py-2.5 px-4">Actual</th>
-                    <th className="text-right py-2.5 px-4">Budget</th>
-                    <th className="text-right py-2.5 px-4">Variance</th>
+                    <th scope="col" className="text-left py-2.5 px-4">Line Item</th>
+                    <th scope="col" className="text-right py-2.5 px-4">Actual</th>
+                    <th scope="col" className="text-right py-2.5 px-4">Budget</th>
+                    <th scope="col" className="text-right py-2.5 px-4">Variance</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#2a3654]">

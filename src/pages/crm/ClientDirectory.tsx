@@ -31,8 +31,8 @@ export function ClientDirectory() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">Client Directory</h1>
-        <p className="text-sm text-gray-400 mt-1">Manage client relationships, revenue, and engagement</p>
+        <h2 className="text-lg font-semibold text-white">Client Directory</h2>
+        <p className="text-sm text-gray-500">Manage client relationships, revenue, and engagement</p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -89,13 +89,13 @@ export function ClientDirectory() {
               <table className="w-full text-[12px]">
                 <thead>
                   <tr className="border-b border-[#2a3654] text-gray-500 uppercase text-[10px]">
-                    <th className="text-left py-2.5 px-4">Company</th>
-                    <th className="text-left py-2.5 px-3">Contact</th>
-                    <th className="text-center py-2.5 px-3">Status</th>
-                    <th className="text-right py-2.5 px-3">Monthly Rev</th>
-                    <th className="text-center py-2.5 px-3">Ships/Mo</th>
-                    <th className="text-center py-2.5 px-3">Health</th>
-                    <th className="text-left py-2.5 px-3">Services</th>
+                    <th scope="col" className="text-left py-2.5 px-4">Company</th>
+                    <th scope="col" className="text-left py-2.5 px-3">Contact</th>
+                    <th scope="col" className="text-center py-2.5 px-3">Status</th>
+                    <th scope="col" className="text-right py-2.5 px-3">Monthly Rev</th>
+                    <th scope="col" className="text-center py-2.5 px-3">Ships/Mo</th>
+                    <th scope="col" className="text-center py-2.5 px-3">Health</th>
+                    <th scope="col" className="text-left py-2.5 px-3">Services</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#2a3654]">
