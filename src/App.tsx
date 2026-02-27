@@ -19,7 +19,7 @@ function App() {
 
   const renderTab = () => {
     switch (activeTab) {
-      case 'executive': return <ExecutiveSummary />;
+      case 'executive': return <ExecutiveSummary onNavigate={setActiveTab} />;
       case 'revenue': return <RevenueAnalysis />;
       case 'expenses': return <ExpenseAnalysis />;
       case 'cost-of-sales': return <CostOfSales />;
