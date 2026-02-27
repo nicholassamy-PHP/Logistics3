@@ -49,7 +49,7 @@ function SliderInput({ label, value, onChange, min, max, step, unit = '%', color
         onChange={(e) => onChange(parseFloat(e.target.value))}
         className="w-full h-2 rounded-full appearance-none cursor-pointer"
         style={{
-          background: `linear-gradient(to right, ${color}40 0%, ${color} ${((value - min) / (max - min)) * 100}%, #1a2235 ${((value - min) / (max - min)) * 100}%, #1a2235 100%)`,
+          background: `linear-gradient(to right, ${color}40 0%, ${color} ${((value - min) / (max - min)) * 100}%, var(--neo-bg-card) ${((value - min) / (max - min)) * 100}%, var(--neo-bg-card) 100%)`,
         }}
       />
       <div className="flex justify-between text-[10px] text-gray-600">

@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* ===========================================
+   Theme System — CSS Custom Properties
+   =========================================== */
+
 :root {
   --neo-bg-primary: #0a0e1a;
   --neo-bg-secondary: #111827;
@@ -9,6 +13,7 @@
   --neo-text-primary: #f1f5f9;
   --neo-text-secondary: #94a3b8;
   --neo-text-muted: #64748b;
+  --neo-text-heading: #ffffff;
   --neo-accent-blue: #3b82f6;
   --neo-accent-green: #10b981;
   --neo-accent-red: #ef4444;
@@ -17,6 +22,22 @@
   --neo-accent-cyan: #06b6d4;
   --neo-accent-pink: #ec4899;
 }
+
+[data-theme="light"] {
+  --neo-bg-primary: #f8fafc;
+  --neo-bg-secondary: #ffffff;
+  --neo-bg-card: #ffffff;
+  --neo-bg-card-hover: #f1f5f9;
+  --neo-border: #e2e8f0;
+  --neo-text-primary: #0f172a;
+  --neo-text-secondary: #475569;
+  --neo-text-muted: #94a3b8;
+  --neo-text-heading: #0f172a;
+}
+
+/* ===========================================
+   Global Resets
+   =========================================== */
 
 * {
   margin: 0;
@@ -30,6 +51,10 @@ body {
   color: var(--neo-text-primary);
   -webkit-font-smoothing: antialiased;
 }
+
+/* ===========================================
+   Scrollbar
+   =========================================== */
 
 ::-webkit-scrollbar {
   width: 6px;
@@ -45,6 +70,13 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #3a4a6a;
 }
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ===========================================
+   Recharts Tooltip (already uses CSS vars)
+   =========================================== */
 
 .recharts-default-tooltip {
   background: var(--neo-bg-card) !important;
@@ -58,4 +90,135 @@ body {
 }
 .recharts-tooltip-item {
   color: var(--neo-text-secondary) !important;
+}
+
+[data-theme="light"] .recharts-default-tooltip {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* ===========================================
+   Light Theme — Structural Background Overrides
+   =========================================== */
+
+[data-theme="light"] .bg-\[\#0a0e1a\] { background-color: var(--neo-bg-primary) !important; }
+[data-theme="light"] .bg-\[\#111827\] { background-color: var(--neo-bg-secondary) !important; }
+[data-theme="light"] .bg-\[\#1a2235\] { background-color: var(--neo-bg-card) !important; }
+[data-theme="light"] .bg-\[\#1f2a42\] { background-color: var(--neo-bg-card-hover) !important; }
+
+/* Hover background variants */
+[data-theme="light"] .hover\:bg-\[\#1a2235\]:hover { background-color: var(--neo-bg-card-hover) !important; }
+[data-theme="light"] .hover\:bg-\[\#1f2a42\]:hover { background-color: var(--neo-bg-card-hover) !important; }
+
+/* Opacity background variants (table rows) */
+[data-theme="light"] .bg-\[\#111827\]\/50 { background-color: rgba(0, 0, 0, 0.03) !important; }
+[data-theme="light"] .bg-\[\#111827\]\/30 { background-color: rgba(0, 0, 0, 0.02) !important; }
+[data-theme="light"] .bg-\[\#111827\]\/20 { background-color: rgba(0, 0, 0, 0.015) !important; }
+[data-theme="light"] .bg-\[\#0a0e1a\]\/50 { background-color: rgba(0, 0, 0, 0.04) !important; }
+
+/* Body bg class from index.html */
+[data-theme="light"] .bg-gray-950 { background-color: var(--neo-bg-primary) !important; }
+
+/* ===========================================
+   Light Theme — Border Overrides
+   =========================================== */
+
+[data-theme="light"] .border-\[\#2a3654\] { border-color: var(--neo-border) !important; }
+[data-theme="light"] .border-\[\#2a3654\]\/30 { border-color: rgba(0, 0, 0, 0.08) !important; }
+[data-theme="light"] .border-\[\#2a3654\]\/50 { border-color: rgba(0, 0, 0, 0.12) !important; }
+[data-theme="light"] .border-\[\#2a3654\]\/20 { border-color: rgba(0, 0, 0, 0.06) !important; }
+
+/* ===========================================
+   Light Theme — Text Color Overrides
+   =========================================== */
+
+/* Headings / values: text-white → dark in light mode */
+[data-theme="light"] :where(.text-white):not(button) {
+  color: var(--neo-text-heading) !important;
+}
+/* Keep white on buttons and gradient backgrounds */
+[data-theme="light"] button.text-white { color: #ffffff !important; }
+[data-theme="light"] [class*="bg-gradient"] .text-white { color: #ffffff !important; }
+
+/* Neutral text scale */
+[data-theme="light"] :where(.text-gray-100) { color: var(--neo-text-primary) !important; }
+[data-theme="light"] :where(.text-gray-200) { color: #1e293b !important; }
+[data-theme="light"] :where(.text-gray-300) { color: #334155 !important; }
+[data-theme="light"] :where(.text-gray-400) { color: #64748b !important; }
+[data-theme="light"] :where(.text-gray-500) { color: #94a3b8 !important; }
+[data-theme="light"] :where(.text-gray-600) { color: #475569 !important; }
+
+/* Hover text variants */
+[data-theme="light"] .hover\:text-gray-200:hover { color: #0f172a !important; }
+[data-theme="light"] .hover\:text-gray-300:hover { color: #1e293b !important; }
+[data-theme="light"] .hover\:text-white:hover { color: var(--neo-text-heading) !important; }
+
+/* Placeholder */
+[data-theme="light"] .placeholder-gray-500::placeholder { color: #94a3b8 !important; }
+
+/* ===========================================
+   Light Theme — Accent Text Contrast Boost
+   400-level accents are too faint on white;
+   bump to 600-level equivalents.
+   =========================================== */
+
+[data-theme="light"] :where(.text-emerald-400) { color: #059669 !important; }
+[data-theme="light"] :where(.text-red-400) { color: #dc2626 !important; }
+[data-theme="light"] :where(.text-blue-400) { color: #2563eb !important; }
+[data-theme="light"] :where(.text-amber-400) { color: #d97706 !important; }
+[data-theme="light"] :where(.text-purple-400) { color: #7c3aed !important; }
+[data-theme="light"] :where(.text-cyan-400) { color: #0891b2 !important; }
+[data-theme="light"] :where(.text-orange-400) { color: #ea580c !important; }
+
+/* Accent opacity text variants */
+[data-theme="light"] [class*="text-emerald-400\/"] { color: rgba(5, 150, 105, 0.7) !important; }
+[data-theme="light"] [class*="text-red-400\/"] { color: rgba(220, 38, 38, 0.7) !important; }
+[data-theme="light"] [class*="text-blue-400\/"] { color: rgba(37, 99, 235, 0.7) !important; }
+[data-theme="light"] [class*="text-amber-400\/"] { color: rgba(217, 119, 6, 0.7) !important; }
+
+/* ===========================================
+   Light Theme — Recharts Overrides
+   Override inline SVG attributes via CSS
+   =========================================== */
+
+[data-theme="light"] .recharts-cartesian-grid line {
+  stroke: var(--neo-border) !important;
+}
+[data-theme="light"] .recharts-cartesian-axis-line {
+  stroke: var(--neo-border) !important;
+}
+[data-theme="light"] .recharts-cartesian-axis-tick-value {
+  fill: var(--neo-text-secondary) !important;
+}
+[data-theme="light"] .recharts-polar-grid line,
+[data-theme="light"] .recharts-polar-grid circle {
+  stroke: var(--neo-border) !important;
+}
+[data-theme="light"] .recharts-polar-angle-axis-tick-value {
+  fill: var(--neo-text-secondary) !important;
+}
+[data-theme="light"] .recharts-polar-radius-axis-tick-value {
+  fill: var(--neo-text-muted) !important;
+}
+[data-theme="light"] .recharts-legend-item-text {
+  color: var(--neo-text-secondary) !important;
+}
+
+/* White stroke lines (budget overlays) become dark in light mode */
+[data-theme="light"] path[stroke="#ffffff"] {
+  stroke: var(--neo-text-heading) !important;
+}
+
+/* Treemap text */
+[data-theme="light"] .recharts-treemap text {
+  fill: var(--neo-text-primary) !important;
+}
+
+/* ===========================================
+   Light Theme — Card shadow for definition
+   In dark mode, borders define cards. In light
+   mode, add subtle shadow for depth.
+   =========================================== */
+
+[data-theme="light"] .rounded-xl.border {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
 }

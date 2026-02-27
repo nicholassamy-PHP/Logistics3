@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { DashboardTab } from '../../types/financial';
 import { SheetsConfigModal } from '../shared/SheetsConfigModal';
+import { useTheme } from '../../hooks/useTheme';
 import {
   LayoutDashboard,
   TrendingUp,
@@ -14,6 +15,8 @@ import {
   Lightbulb,
   Settings,
   Database,
+  Sun,
+  Moon,
 } from 'lucide-react';
 
 interface DashboardLayoutProps {
@@ -38,6 +41,7 @@ const navItems: { id: DashboardTab; label: string; icon: React.ReactNode }[] = [
 
 export function DashboardLayout({ activeTab, onTabChange, isConnected, children }: DashboardLayoutProps) {
   const [showConfig, setShowConfig] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <div className="min-h-screen bg-[#0a0e1a]">
@@ -82,6 +86,13 @@ export function DashboardLayout({ activeTab, onTabChange, isConnected, children 
               <Database size={13} className="shrink-0" />
               <span className="hidden md:inline">{isConnected ? 'Connected' : 'Demo'}</span>
             </div>
+            <button
+              onClick={toggleTheme}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="p-1.5 rounded-lg text-gray-500 hover:text-gray-300 hover:bg-[#1a2235] transition-colors"
+            >
+              {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+            </button>
             <button
               onClick={() => setShowConfig(true)}
               title="Settings"
