@@ -5,7 +5,7 @@ interface LoginProps {
   onLogin: (token: string, user: { id: number; username: string }) => void;
 }
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 export function Login({ onLogin }: LoginProps) {
   const [isRegister, setIsRegister] = useState(false);

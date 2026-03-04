@@ -5,7 +5,7 @@ import type { LogisticsTab } from './types/logistics';
 import { sheetsService } from './services/googleSheets';
 import { Login } from './pages/Login';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 // Logistics Pages
 import { LogisticsDashboard } from './pages/logistics/LogisticsDashboard';
