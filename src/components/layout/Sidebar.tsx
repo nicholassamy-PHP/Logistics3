@@ -5,7 +5,7 @@ import {
   DollarSign, UserCircle, GitBranch, Layers, Bot, TrendingUp, Receipt,
   ShoppingCart, FileText, Scale, Banknote, SlidersHorizontal, AlertTriangle,
   Lightbulb, ChevronDown, ChevronRight, MapPin, Settings, Database, Bell,
-  ClipboardList, Wallet,
+  ClipboardList, Wallet, LogOut,
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -15,6 +15,8 @@ interface SidebarProps {
   onOpenSettings: () => void;
   collapsed: boolean;
   onToggleCollapse: () => void;
+  currentUser?: { id: number; username: string } | null;
+  onLogout?: () => void;
 }
 
 interface NavSection {
@@ -96,7 +98,7 @@ function getSectionForTab(tab: LogisticsTab): string | null {
   return null;
 }
 
-export function Sidebar({ activeTab, onTabChange, isConnected, onOpenSettings, collapsed, onToggleCollapse }: SidebarProps) {
+export function Sidebar({ activeTab, onTabChange, isConnected, onOpenSettings, collapsed, onToggleCollapse, currentUser, onLogout }: SidebarProps) {
   const [expandedSections, setExpandedSections] = useState<Set<string>>(() => {
     const initial = new Set<string>();
     const activeSection = getSectionForTab(activeTab);
@@ -196,6 +198,31 @@ export function Sidebar({ activeTab, onTabChange, isConnected, onOpenSettings, c
           <Settings size={14} className="shrink-0" />
           {!collapsed && <span>Settings</span>}
         </button>
+
+        {/* User info & Logout */}
+        {currentUser && (
+          <div className="pt-2 border-t border-[#2a3654]">
+            {!collapsed && (
+              <div className="flex items-center gap-2 px-2 py-1 mb-1">
+                <div className="w-6 h-6 rounded-full bg-blue-500/20 flex items-center justify-center shrink-0">
+                  <span className="text-[10px] font-bold text-blue-400 uppercase">{currentUser.username[0]}</span>
+                </div>
+                <span className="text-[12px] text-gray-300 truncate">{currentUser.username}</span>
+              </div>
+            )}
+            {onLogout && (
+              <button
+                onClick={onLogout}
+                className="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[12px] text-gray-500 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                title="Sign Out"
+                aria-label="Sign Out"
+              >
+                <LogOut size={14} className="shrink-0" />
+                {!collapsed && <span>Sign Out</span>}
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </aside>
   );
