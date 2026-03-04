@@ -1,7 +1,6 @@
 // Netlify serverless function for authentication
 // Handles: POST /register, POST /login, GET /me
 
-import type { Context } from "@netlify/functions";
 import { neon } from "@neondatabase/serverless";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -123,7 +122,7 @@ async function handleMe(req: Request) {
   }
 }
 
-export default async (req: Request, context: Context) => {
+export default async (req: Request) => {
   // Handle CORS preflight
   if (req.method === "OPTIONS") {
     return new Response(null, {

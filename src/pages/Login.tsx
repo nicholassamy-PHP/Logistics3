@@ -45,6 +45,12 @@ export function Login({ onLogin }: LoginProps) {
         body: JSON.stringify({ username: username.trim(), password }),
       });
 
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setError(`Server error (${response.status}): unexpected response. Check Netlify function logs.`);
+        return;
+      }
+
       const data = await response.json();
 
       if (!response.ok) {
@@ -53,8 +59,8 @@ export function Login({ onLogin }: LoginProps) {
       }
 
       onLogin(data.token, data.user);
-    } catch {
-      setError('Unable to connect to the server. Make sure the proxy server is running.');
+    } catch (err: any) {
+      setError(`Unable to connect to the authentication server: ${err.message}`);
     } finally {
       setLoading(false);
     }
