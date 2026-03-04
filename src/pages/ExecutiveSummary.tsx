@@ -60,38 +60,38 @@ const immediateActions = recommendations.filter(r => r.priority === 'immediate')
 
 type HealthStatus = 'good' | 'caution' | 'concern';
 
-function getHealthStatus(area: string): { status: HealthStatus; label: string } {
+function getHealthStatus(area: string): { status: HealthStatus; description: string } {
   switch (area) {
     case 'revenue': {
       const pct = (totalRevenue - totalBudget) / totalBudget * 100;
-      if (pct >= 3) return { status: 'good', label: `+${pct.toFixed(1)}% vs budget` };
-      if (pct >= 0) return { status: 'caution', label: `+${pct.toFixed(1)}% vs budget` };
-      return { status: 'concern', label: `${pct.toFixed(1)}% vs budget` };
+      if (pct >= 3) return { status: 'good', description: `+${pct.toFixed(1)}% vs budget` };
+      if (pct >= 0) return { status: 'caution', description: `+${pct.toFixed(1)}% vs budget` };
+      return { status: 'concern', description: `${pct.toFixed(1)}% vs budget` };
     }
     case 'expenses': {
       const pct = (totalExpenses - totalExpenseBudget) / totalExpenseBudget * 100;
-      if (pct <= 0) return { status: 'good', label: `${pct.toFixed(1)}% vs budget` };
-      if (pct <= 3) return { status: 'caution', label: `+${pct.toFixed(1)}% over budget` };
-      return { status: 'concern', label: `+${pct.toFixed(1)}% over budget` };
+      if (pct <= 0) return { status: 'good', description: `${pct.toFixed(1)}% vs budget` };
+      if (pct <= 3) return { status: 'caution', description: `+${pct.toFixed(1)}% over budget` };
+      return { status: 'concern', description: `+${pct.toFixed(1)}% over budget` };
     }
     case 'cash': {
-      if (cashPitfalls === 0) return { status: 'good', label: 'No pitfalls projected' };
-      if (cashPitfalls <= 2) return { status: 'caution', label: `${cashPitfalls} week(s) at risk` };
-      return { status: 'concern', label: `${cashPitfalls} weeks at risk` };
+      if (cashPitfalls === 0) return { status: 'good', description: 'No pitfalls projected' };
+      if (cashPitfalls <= 2) return { status: 'caution', description: `${cashPitfalls} week(s) at risk` };
+      return { status: 'concern', description: `${cashPitfalls} weeks at risk` };
     }
     case 'profitability': {
       const margin = (netIncome / totalRevenue) * 100;
-      if (margin >= 10) return { status: 'good', label: `${margin.toFixed(1)}% net margin` };
-      if (margin >= 5) return { status: 'caution', label: `${margin.toFixed(1)}% net margin` };
-      return { status: 'concern', label: `${margin.toFixed(1)}% net margin` };
+      if (margin >= 10) return { status: 'good', description: `${margin.toFixed(1)}% net margin` };
+      if (margin >= 5) return { status: 'caution', description: `${margin.toFixed(1)}% net margin` };
+      return { status: 'concern', description: `${margin.toFixed(1)}% net margin` };
     }
     case 'balance': {
-      if (currentRatio >= 1.5) return { status: 'good', label: `${currentRatio.toFixed(2)} current ratio` };
-      if (currentRatio >= 1.0) return { status: 'caution', label: `${currentRatio.toFixed(2)} current ratio` };
-      return { status: 'concern', label: `${currentRatio.toFixed(2)} current ratio` };
+      if (currentRatio >= 1.5) return { status: 'good', description: `${currentRatio.toFixed(2)} current ratio` };
+      if (currentRatio >= 1.0) return { status: 'caution', description: `${currentRatio.toFixed(2)} current ratio` };
+      return { status: 'concern', description: `${currentRatio.toFixed(2)} current ratio` };
     }
     default:
-      return { status: 'good', label: '' };
+      return { status: 'good', description: '' };
   }
 }
 
