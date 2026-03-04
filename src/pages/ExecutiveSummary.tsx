@@ -48,7 +48,6 @@ interface ExecutiveSummaryProps {
 
 // Derived data for executive summary
 const totalExpenseBudget = expenseCategories.reduce((s, e) => s + e.budget, 0);
-const totalCOGSBudget = costOfSalesItems.reduce((s, c) => s + c.budget, 0);
 const ebitda = grossProfit - totalExpenses + 68000; // add back D&A
 const cashPosition = cashFlowWeeks[cashFlowWeeks.length - 1].closingBalance;
 const minCashBalance = Math.min(...cashFlowWeeks.map(w => w.closingBalance));
@@ -171,11 +170,11 @@ export function ExecutiveSummary({ onNavigate }: ExecutiveSummaryProps) {
   const ebitdaMarginPct = ((ebitda / totalRevenue) * 100).toFixed(1);
 
   const healthAreas = [
-    { key: 'revenue', label: 'Revenue', ...getHealthStatus('revenue') },
-    { key: 'expenses', label: 'Expenses', ...getHealthStatus('expenses') },
-    { key: 'profitability', label: 'Profitability', ...getHealthStatus('profitability') },
-    { key: 'cash', label: 'Cash Flow', ...getHealthStatus('cash') },
-    { key: 'balance', label: 'Balance Sheet', ...getHealthStatus('balance') },
+    { key: 'revenue', ...getHealthStatus('revenue'), label: 'Revenue' },
+    { key: 'expenses', ...getHealthStatus('expenses'), label: 'Expenses' },
+    { key: 'profitability', ...getHealthStatus('profitability'), label: 'Profitability' },
+    { key: 'cash', ...getHealthStatus('cash'), label: 'Cash Flow' },
+    { key: 'balance', ...getHealthStatus('balance'), label: 'Balance Sheet' },
   ];
 
   return (

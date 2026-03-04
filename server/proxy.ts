@@ -18,8 +18,13 @@ import { google } from 'googleapis';
 import { readFileSync, existsSync } from 'fs';
 import { resolve } from 'path';
 import dotenv from 'dotenv';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import { sql, initializeDatabase } from './db.js';
 
 dotenv.config();
+
+const JWT_SECRET = process.env.JWT_SECRET || 'neovation-default-secret-change-me';
 
 const app = express();
 const PORT = parseInt(process.env.PROXY_PORT || '3001', 10);
@@ -165,11 +170,118 @@ app.get('/api/sheets/:spreadsheetId/metadata', async (req, res) => {
   }
 });
 
+// ── Auth Middleware ──────────────────────────────────────────
+
+function authenticateToken(req: express.Request, res: express.Response, next: express.NextFunction): void {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+
+  if (!token) {
+    res.status(401).json({ error: 'Access token required' });
+    return;
+  }
+
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET) as { userId: number; username: string };
+    (req as any).user = decoded;
+    next();
+  } catch {
+    res.status(403).json({ error: 'Invalid or expired token' });
+  }
+}
+
+// ── Auth Routes ─────────────────────────────────────────────
+
+// Register a new user
+app.post('/api/auth/register', async (req, res) => {
+  try {
+    const { username, password } = req.body;
+
+    if (!username || !password) {
+      res.status(400).json({ error: 'Username and password are required' });
+      return;
+    }
+
+    if (password.length < 6) {
+      res.status(400).json({ error: 'Password must be at least 6 characters' });
+      return;
+    }
+
+    // Check if user already exists
+    const existing = await sql`SELECT id FROM users WHERE username = ${username}`;
+    if (existing.length > 0) {
+      res.status(409).json({ error: 'Username already exists' });
+      return;
+    }
+
+    const passwordHash = await bcrypt.hash(password, 10);
+    const result = await sql`
+      INSERT INTO users (username, password_hash)
+      VALUES (${username}, ${passwordHash})
+      RETURNING id, username, created_at
+    `;
+
+    const user = result[0];
+    const token = jwt.sign({ userId: user.id, username: user.username }, JWT_SECRET, { expiresIn: '24h' });
+
+    res.status(201).json({ token, user: { id: user.id, username: user.username } });
+  } catch (err: any) {
+    console.error('Registration error:', err.message);
+    res.status(500).json({ error: 'Registration failed' });
+  }
+});
+
+// Login
+app.post('/api/auth/login', async (req, res) => {
+  try {
+    const { username, password } = req.body;
+
+    if (!username || !password) {
+      res.status(400).json({ error: 'Username and password are required' });
+      return;
+    }
+
+    const result = await sql`SELECT id, username, password_hash FROM users WHERE username = ${username}`;
+    if (result.length === 0) {
+      res.status(401).json({ error: 'Invalid username or password' });
+      return;
+    }
+
+    const user = result[0];
+    const validPassword = await bcrypt.compare(password, user.password_hash);
+    if (!validPassword) {
+      res.status(401).json({ error: 'Invalid username or password' });
+      return;
+    }
+
+    const token = jwt.sign({ userId: user.id, username: user.username }, JWT_SECRET, { expiresIn: '24h' });
+
+    res.json({ token, user: { id: user.id, username: user.username } });
+  } catch (err: any) {
+    console.error('Login error:', err.message);
+    res.status(500).json({ error: 'Login failed' });
+  }
+});
+
+// Verify token (check if still valid)
+app.get('/api/auth/me', authenticateToken, (req, res) => {
+  const user = (req as any).user;
+  res.json({ user: { id: user.userId, username: user.username } });
+});
+
 // ── Start ────────────────────────────────────────────────────
 
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
   console.log(`\n🔒 Neovation Sheets Proxy running on http://localhost:${PORT}`);
   console.log(`   CORS allowed from: ${process.env.CORS_ORIGIN || 'http://localhost:5173'}\n`);
+
+  // Initialize database
+  try {
+    await initializeDatabase();
+  } catch (err: any) {
+    console.warn(`⚠  Database initialization failed: ${err.message}`);
+    console.warn('   Authentication will not work until DATABASE_URL is configured.\n');
+  }
 
   try {
     getAuth();

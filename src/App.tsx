@@ -1,8 +1,11 @@
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Sidebar } from './components/layout/Sidebar';
 import { SheetsConfigModal } from './components/shared/SheetsConfigModal';
 import type { LogisticsTab } from './types/logistics';
 import { sheetsService } from './services/googleSheets';
+import { Login } from './pages/Login';
+
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 // Logistics Pages
 import { LogisticsDashboard } from './pages/logistics/LogisticsDashboard';
@@ -57,6 +60,74 @@ function App() {
   const [showConfig, setShowConfig] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const isConnected = sheetsService.isConfigured();
+
+  // Auth state
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [currentUser, setCurrentUser] = useState<{ id: number; username: string } | null>(null);
+
+  const handleLogout = useCallback(() => {
+    localStorage.removeItem('auth_token');
+    localStorage.removeItem('auth_user');
+    setIsAuthenticated(false);
+    setCurrentUser(null);
+  }, []);
+
+  // Check for existing token on mount
+  useEffect(() => {
+    const token = localStorage.getItem('auth_token');
+    const savedUser = localStorage.getItem('auth_user');
+
+    if (token && savedUser) {
+      // Verify token is still valid
+      fetch(`${API_URL}/api/auth/me`, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+        .then((res) => {
+          if (res.ok) {
+            setIsAuthenticated(true);
+            setCurrentUser(JSON.parse(savedUser));
+          } else {
+            handleLogout();
+          }
+        })
+        .catch(() => {
+          // Server unreachable — still allow cached session so the app works offline with mock data
+          setIsAuthenticated(true);
+          setCurrentUser(JSON.parse(savedUser));
+        })
+        .finally(() => setAuthLoading(false));
+    } else {
+      setAuthLoading(false);
+    }
+  }, [handleLogout]);
+
+  const handleLogin = (token: string, user: { id: number; username: string }) => {
+    localStorage.setItem('auth_token', token);
+    localStorage.setItem('auth_user', JSON.stringify(user));
+    setIsAuthenticated(true);
+    setCurrentUser(user);
+  };
+
+  // Show loading spinner while checking auth
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-[#0a0e1a] flex items-center justify-center">
+        <div className="text-center">
+          <svg className="animate-spin h-8 w-8 text-blue-500 mx-auto mb-4" viewBox="0 0 24 24">
+            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+          </svg>
+          <p className="text-gray-400 text-sm">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Show login page if not authenticated
+  if (!isAuthenticated) {
+    return <Login onLogin={handleLogin} />;
+  }
 
   const renderTab = () => {
     switch (activeTab) {
@@ -117,6 +188,8 @@ function App() {
         onOpenSettings={() => setShowConfig(true)}
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
+        currentUser={currentUser}
+        onLogout={handleLogout}
       />
 
       <main
